@@ -323,7 +323,7 @@ export const VisualTestTestCustomFormat: MtDatepickerStory = {
       document.querySelector('[data-test-id="month-toggle-overlay-0"]') as HTMLInputElement,
     );
 
-    await userEvent.click(document.querySelector('[data-test-id="Nov"]') as HTMLInputElement);
+    await userEvent.click(document.querySelector('[data-test-id="11月"]') as HTMLInputElement);
 
     // Access the calendar and click the date
     await userEvent.click(document.getElementById("dp-2024-11-13") as HTMLInputElement);
