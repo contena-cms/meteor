@@ -1,0 +1,24 @@
+{
+  "name": "meteor",
+  "version": "0.0.0",
+  "author": "Contena CMS",
+  "private": true,
+  "description": "The monorepo that contains all Meteor related projects",
+  "keywords": [],
+  "license": "MIT",
+  "scripts": {
+    "validate:changesets": "node scripts/validate-changesets.js",
+    "build": "turbo run build",
+    "dev": "pnpm --filter=@contena-cms/meteor-component-library dev"
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.29.8",
+    "@changesets/changelog-github": "0.5.2",
+    "turbo": "^2.5.4"
+  },
+  "packageManager": "pnpm@10.12.3",
+  "volta": {
+    "node": "22.13.0",
+    "pnpm": "10.12.3"
+  }
+}

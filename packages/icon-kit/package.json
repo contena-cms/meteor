@@ -1,0 +1,50 @@
+{
+  "name": "@contena-cms/meteor-icon-kit",
+  "version": "5.13.0",
+  "description": "An icon library and toolkit that follows a minimal, yet highly expressive style perfectly aligned with Contena's product language",
+  "keywords": [
+    "svg",
+    "contena",
+    "icons"
+  ],
+  "homepage": "https://github.com/contena-cms/meteor/tree/main/packages/icon-kit#readme",
+  "bugs": {
+    "url": "https://github.com/contena-cms/meteor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/contena-cms/meteor.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "author": "Contena CMS",
+  "main": "index.js",
+  "files": [
+    "icons"
+  ],
+  "scripts": {
+    "lint:all": "npm run lint:types && npm run lint:eslint",
+    "lint:eslint": "eslint ./src",
+    "lint:types": "tsc --noEmit",
+    "changeset": "tsx ./src/changeset/index.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest"
+  },
+  "prettier": "@contena-cms/meteor-prettier-config",
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@contena-cms/meteor-prettier-config": "workspace:*",
+    "@types/node": "^20.14.9",
+    "eslint": "^9.21.0",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.24.1",
+    "vite": "^6.2.2",
+    "vitest": "^3.0.9"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

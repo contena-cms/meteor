@@ -1,0 +1,49 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "es/**", "umd/**", ".docusaurus/**", "build/**"],
+      "env": ["API_KEY"]
+    },
+    "@contena-cms/meteor-tokens#build": {
+      "outputs": ["deliverables/**"]
+    },
+    "@contena-cms/meteor-component-library#build:storybook": {
+      "dependsOn": ["^build"],
+      "outputs": ["storybook-static/**"],
+      "env": ["SHOW_INTERACTIONS"]
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "lint:all": {
+      "outputs": []
+    },
+    "lint:types": {
+      "outputs": []
+    },
+    "lint:eslint": {
+      "outputs": []
+    },
+    "lint:css": {
+      "outputs": []
+    },
+    "format:check": {},
+    "format": {},
+    "test:unit": {
+      "env": ["CI"],
+      "outputs": []
+    },
+    "test:e2e": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    },
+    "@contena-cms/meteor-component-library#test:storybook": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    }
+  }
+}
