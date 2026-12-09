@@ -1,11 +1,7 @@
 name: Visual tests
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "packages/component-library/**"
+  workflow_call:
 
   pull_request:
 
