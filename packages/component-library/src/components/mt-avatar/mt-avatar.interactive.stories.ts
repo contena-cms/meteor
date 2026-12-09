@@ -31,48 +31,48 @@ export const VisualTestAvatarImage: MtAvatarStory = {
 export const VisualTestColorOrange: MtAvatarStory = {
   name: "Render avatar with orange color",
   args: {
-    name: "Jane",
+    name: "Jane Doe",
   },
 };
 
 export const VisualTestColorPink: MtAvatarStory = {
   name: "Render avatar with pink color",
   args: {
-    name: "James",
+    name: "James Doe",
   },
 };
 
 export const VisualTestColorYellow: MtAvatarStory = {
   name: "Render avatar with yellow color",
   args: {
-    name: "Amanda",
+    name: "Amanda Doe",
   },
 };
 
 export const VisualTestColorPurple: MtAvatarStory = {
   name: "Render avatar with purple color",
   args: {
-    name: "Abigail",
+    name: "Abigail Doe",
   },
 };
 
 export const VisualTestColorRed: MtAvatarStory = {
   name: "Render avatar with red color",
   args: {
-    name: "A",
+    name: "A Doe",
   },
 };
 
 export const VisualTestColorBlue: MtAvatarStory = {
   name: "Render avatar with blue color",
   args: {
-    name: "Jo",
+    name: "Jo Doe",
   },
 };
 
 export const VisualTestColorGreen: MtAvatarStory = {
   name: "Render avatar with green color",
   args: {
-    name: "Joe",
+    name: "Joe Doe",
   },
 };
