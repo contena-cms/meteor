@@ -22,7 +22,6 @@ jobs:
     uses: ./.github/workflows/size-limit.yml
     permissions:
       contents: read
-      pull-requests: write
 
   release:
     needs: [tests, visual-tests, size]
