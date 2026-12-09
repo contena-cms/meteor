@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.1
+
+### Patch Changes
+
+- Remove the global `ss01` and `cv11` font alternates and retain `cv10`.
+
 ## 6.0.0
 
 ### Major Changes
