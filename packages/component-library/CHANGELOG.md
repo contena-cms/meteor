@@ -1,5 +1,18 @@
 # Changelog
 
+## 6.0.0
+
+### Major Changes
+
+- [`2e058cb`](https://github.com/contena-cms/meteor/commit/2e058cbd593e51c0f00f8e85d5aa2a27a97c4b43) Thanks [@gxiaosong](https://github.com/gxiaosong)! - Read the platform version with `context.getContenaVersion()` and `context.compareIsContenaVersion()`. Hosts must register the `contextContenaVersion` message. Use the Contena-prefixed message types when importing SDK channel types.
+
+  Read the user's full display name from `(await context.getUserInformation()).name`, and pass it to `MtAvatar` through the `name` prop.
+
+### Patch Changes
+
+- Updated dependencies [[`2e058cb`](https://github.com/contena-cms/meteor/commit/2e058cbd593e51c0f00f8e85d5aa2a27a97c4b43)]:
+  - @contena-cms/meteor-admin-sdk@7.0.0
+
 ## 5.12.0
 
 ### Minor Changes

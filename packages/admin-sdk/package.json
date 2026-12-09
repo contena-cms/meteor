@@ -1,6 +1,6 @@
 {
   "name": "@contena-cms/meteor-admin-sdk",
-  "version": "6.19.0",
+  "version": "7.0.0",
   "description": "The Meteor SDK for the Contena Administration.",
   "keywords": [
     "iframe",
