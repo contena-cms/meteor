@@ -126,7 +126,7 @@ function track(event: string, data?: Record<string, unknown>) {
 
 async function handleGrantPermission() {
   track(`${appInfo.value?.name}_grant_permission_clicked`, {
-    shopware_version: appInfo.value?.version,
+    contena_version: appInfo.value?.version,
   });
 
   try {

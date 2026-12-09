@@ -1,4 +1,4 @@
-import { can, compareIsShopwareVersion } from "@contena-cms/meteor-admin-sdk/es/context";
+import { can, compareIsContenaVersion } from "@contena-cms/meteor-admin-sdk/es/context";
 import { isService as checkIsService } from "@contena-cms/meteor-admin-sdk/es/_private/context";
 import {
   grant as grantPermission,
@@ -12,7 +12,7 @@ import type { ComputedRef, Ref } from "vue";
 const shopwareServicePagePath = "/sw/settings/services/index";
 
 export interface UseServicePermissionReturn {
-  /** Whether the current Shopware version predates native service permissions. */
+  /** Whether the current Contena version predates native service permissions. */
   isLegacySWVersion: Ref<boolean | null>;
   /** Whether the Shopware version check is still running. */
   isLegacySWVersionEvaluating: Ref<boolean>;
@@ -36,7 +36,7 @@ export function useServicePermission(): UseServicePermissionReturn {
   const isLegacySWVersion = asyncComputed<boolean | null>(
     async () => {
       try {
-        return await compareIsShopwareVersion("<", "6.7.14.0");
+        return await compareIsContenaVersion("<", "6.7.14.0");
       } catch {
         return null;
       }

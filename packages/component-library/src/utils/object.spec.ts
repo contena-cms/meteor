@@ -158,17 +158,16 @@ describe("utils/object", () => {
       const object = {
         user: {
           profile: {
-            firstName: "John",
-            lastName: "Doe",
+            name: "John Doe",
           },
         },
       };
 
       // ACT
-      const result = getPropertyValue(object, "user.profile.firstName");
+      const result = getPropertyValue(object, "user.profile.name");
 
       // ASSERT
-      expect(result).toBe("John");
+      expect(result).toBe("John Doe");
     });
 
     it("returns the object itself if no path is provided", () => {

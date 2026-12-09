@@ -1,18 +1,18 @@
 import { createSender } from '../../channel';
 import { grant, isGranted } from './index';
-import { compareIsShopwareVersion } from '../../context';
+import { compareIsContenaVersion } from '../../context';
 
 jest.mock('../../channel', () => ({
   createSender: jest.fn(() => jest.fn()),
 }));
 
 jest.mock('../../context', () => ({
-  compareIsShopwareVersion: jest.fn(),
+  compareIsContenaVersion: jest.fn(),
 }));
 
 describe('Private Service Permissions', () => {
   beforeEach(() => {
-    (compareIsShopwareVersion as jest.Mock).mockResolvedValue(false);
+    (compareIsContenaVersion as jest.Mock).mockResolvedValue(false);
   });
 
   it('creates a sender for granting permissions', () => {
@@ -41,29 +41,29 @@ describe('Private Service Permissions', () => {
     expect(sender).toHaveBeenCalledWith();
   });
 
-  it('throws without sending the grant request before Shopware 6.7.14.0', async () => {
+  it('throws without sending the grant request before Contena 6.7.14.0', async () => {
     const sender = (createSender as jest.Mock).mock.results[0]?.value as jest.Mock;
-    (compareIsShopwareVersion as jest.Mock).mockResolvedValue(true);
+    (compareIsContenaVersion as jest.Mock).mockResolvedValue(true);
     sender.mockClear();
 
     await expect(grant()).rejects.toThrow(
-      'grant() requires Shopware 6.7.14.0 or newer',
+      'grant() requires Contena 6.7.14.0 or newer',
     );
 
-    expect(compareIsShopwareVersion).toHaveBeenCalledWith('<', '6.7.14.0');
+    expect(compareIsContenaVersion).toHaveBeenCalledWith('<', '6.7.14.0');
     expect(sender).not.toHaveBeenCalled();
   });
 
-  it('throws without sending the granted check before Shopware 6.7.14.0', async () => {
+  it('throws without sending the granted check before Contena 6.7.14.0', async () => {
     const sender = (createSender as jest.Mock).mock.results[1]?.value as jest.Mock;
-    (compareIsShopwareVersion as jest.Mock).mockResolvedValue(true);
+    (compareIsContenaVersion as jest.Mock).mockResolvedValue(true);
     sender.mockClear();
 
     await expect(isGranted()).rejects.toThrow(
-      'isGranted() requires Shopware 6.7.14.0 or newer',
+      'isGranted() requires Contena 6.7.14.0 or newer',
     );
 
-    expect(compareIsShopwareVersion).toHaveBeenCalledWith('<', '6.7.14.0');
+    expect(compareIsContenaVersion).toHaveBeenCalledWith('<', '6.7.14.0');
     expect(sender).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,5 @@
 import { createSender } from '../../channel';
-import { compareIsShopwareVersion } from '../../context';
+import { compareIsContenaVersion } from '../../context';
 
 const grantPermission = createSender('servicePermissionGrant', {});
 const checkPermission = createSender('servicePermissionIsGranted', {});
@@ -13,8 +13,8 @@ const minimumSupportedVersion = '6.7.14.0';
  * @since 6.7.14.0
  */
 export async function grant(): Promise<void> {
-  if (await compareIsShopwareVersion('<', minimumSupportedVersion)) {
-    throw new Error('grant() requires Shopware 6.7.14.0 or newer');
+  if (await compareIsContenaVersion('<', minimumSupportedVersion)) {
+    throw new Error('grant() requires Contena 6.7.14.0 or newer');
   }
 
   await grantPermission();
@@ -29,8 +29,8 @@ export async function grant(): Promise<void> {
  * @since 6.7.14.0
  */
 export async function isGranted(): Promise<boolean> {
-  if (await compareIsShopwareVersion('<', minimumSupportedVersion)) {
-    throw new Error('isGranted() requires Shopware 6.7.14.0 or newer');
+  if (await compareIsContenaVersion('<', minimumSupportedVersion)) {
+    throw new Error('isGranted() requires Contena 6.7.14.0 or newer');
   }
 
   return (await checkPermission()) ?? true;

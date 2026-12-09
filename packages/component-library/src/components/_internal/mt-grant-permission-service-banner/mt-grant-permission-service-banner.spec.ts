@@ -8,14 +8,14 @@ const isService = vi.hoisted(() => vi.fn());
 const grant = vi.hoisted(() => vi.fn());
 const isGranted = vi.hoisted(() => vi.fn());
 const can = vi.hoisted(() => vi.fn());
-const compareIsShopwareVersion = vi.hoisted(() => vi.fn());
+const compareIsContenaVersion = vi.hoisted(() => vi.fn());
 const getAppInformation = vi.hoisted(() => vi.fn());
 const routerPush = vi.hoisted(() => vi.fn());
 const dispatch = vi.hoisted(() => vi.fn());
 
 vi.mock("@contena-cms/meteor-admin-sdk/es/context", () => ({
   can,
-  compareIsShopwareVersion,
+  compareIsContenaVersion,
   getAppInformation,
 }));
 
@@ -69,7 +69,7 @@ beforeEach(() => {
   grant.mockResolvedValue(undefined);
   isGranted.mockResolvedValue(false);
   can.mockResolvedValue(true);
-  compareIsShopwareVersion.mockResolvedValue(false);
+  compareIsContenaVersion.mockResolvedValue(false);
   getAppInformation.mockResolvedValue({
     name: "SwagExample",
     version: "1.2.3",
@@ -127,7 +127,7 @@ describe("mt-grant-permission-service-banner", () => {
 
   it("uses the system config privilege on Administrations without service context support", async () => {
     // ARRANGE
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(false);
 
     // ACT
@@ -142,7 +142,7 @@ describe("mt-grant-permission-service-banner", () => {
 
   it("hides on older Administrations with the system config privilege", async () => {
     // ARRANGE
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(true);
 
     // ACT
@@ -222,13 +222,13 @@ describe("mt-grant-permission-service-banner", () => {
     await user.click(getGrantButton());
 
     // ASSERT
-    expect(compareIsShopwareVersion).toHaveBeenCalledWith("<", "6.7.14.0");
+    expect(compareIsContenaVersion).toHaveBeenCalledWith("<", "6.7.14.0");
   });
 
   it("routes to the services settings page on an Administration without grant support", async () => {
     // ARRANGE
     const user = userEvent.setup();
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(false);
 
     await renderBanner();
@@ -244,7 +244,7 @@ describe("mt-grant-permission-service-banner", () => {
   it("releases the loading state after routing away", async () => {
     // ARRANGE
     const user = userEvent.setup();
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(false);
 
     await renderBanner();
@@ -258,7 +258,7 @@ describe("mt-grant-permission-service-banner", () => {
 
   it("hides when the version check fails", async () => {
     // ARRANGE
-    compareIsShopwareVersion.mockRejectedValue(new Error("no channel counterpart"));
+    compareIsContenaVersion.mockRejectedValue(new Error("no channel counterpart"));
 
     await renderBanner();
 
@@ -272,7 +272,7 @@ describe("mt-grant-permission-service-banner", () => {
     // ARRANGE
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     const user = userEvent.setup();
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(false);
     routerPush.mockRejectedValue(new Error("unknown route"));
 
@@ -419,14 +419,14 @@ describe("mt-grant-permission-service-banner", () => {
     // ASSERT
     expect(dispatch).toHaveBeenCalledWith({
       event: "SwagExample_grant_permission_clicked",
-      data: { shopware_version: "1.2.3" },
+      data: { contena_version: "1.2.3" },
     });
   });
 
   it("reports the grant click on an Administration without grant support", async () => {
     // ARRANGE
     const user = userEvent.setup();
-    compareIsShopwareVersion.mockResolvedValue(true);
+    compareIsContenaVersion.mockResolvedValue(true);
     can.mockResolvedValue(false);
 
     await renderBanner();
@@ -439,7 +439,7 @@ describe("mt-grant-permission-service-banner", () => {
     // in a detour to the services settings page.
     expect(dispatch).toHaveBeenCalledWith({
       event: "SwagExample_grant_permission_clicked",
-      data: { shopware_version: "1.2.3" },
+      data: { contena_version: "1.2.3" },
     });
     expect(routerPush).toHaveBeenCalled();
   });

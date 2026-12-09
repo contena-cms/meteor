@@ -667,8 +667,7 @@ export const VisualTestUserProfileTrigger: MtActionMenuStory = {
     <dropdown-menu-trigger as-child>
         <button style="display: flex; align-items: center;" class="user-profile-trigger">
           <mt-avatar 
-            first-name="John" 
-            last-name="Doe" 
+            name="John Doe"
             size="s"
           />
 

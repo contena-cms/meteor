@@ -1,18 +1,18 @@
 import { createSender } from '../../channel';
 import { isService } from './index';
-import { compareIsShopwareVersion } from '../../context';
+import { compareIsContenaVersion } from '../../context';
 
 jest.mock('../../channel', () => ({
   createSender: jest.fn(() => jest.fn()),
 }));
 
 jest.mock('../../context', () => ({
-  compareIsShopwareVersion: jest.fn(),
+  compareIsContenaVersion: jest.fn(),
 }));
 
 describe('Private Service Context', () => {
   beforeEach(() => {
-    (compareIsShopwareVersion as jest.Mock).mockResolvedValue(false);
+    (compareIsContenaVersion as jest.Mock).mockResolvedValue(false);
   });
 
   it('creates a sender for the service check', () => {
@@ -28,16 +28,16 @@ describe('Private Service Context', () => {
     expect(sender).toHaveBeenCalledWith();
   });
 
-  it('throws without sending the service check before Shopware 6.7.14.0', async () => {
+  it('throws without sending the service check before Contena 6.7.14.0', async () => {
     const sender = (createSender as jest.Mock).mock.results[0]?.value as jest.Mock;
-    (compareIsShopwareVersion as jest.Mock).mockResolvedValue(true);
+    (compareIsContenaVersion as jest.Mock).mockResolvedValue(true);
     sender.mockClear();
 
     await expect(isService()).rejects.toThrow(
-      'isService() requires Shopware 6.7.14.0 or newer',
+      'isService() requires Contena 6.7.14.0 or newer',
     );
 
-    expect(compareIsShopwareVersion).toHaveBeenCalledWith('<', '6.7.14.0');
+    expect(compareIsContenaVersion).toHaveBeenCalledWith('<', '6.7.14.0');
     expect(sender).not.toHaveBeenCalled();
   });
 });

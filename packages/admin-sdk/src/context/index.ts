@@ -1,5 +1,5 @@
 import { createSender, createSubscriber, startThemeSync } from '../channel';
-import getCompareIsShopwareVersion from './compare-version';
+import getCompareIsContenaVersion from './compare-version';
 import createACLHelper from './acl';
 import type { privileges } from '../_internals/privileges';
 
@@ -9,8 +9,8 @@ export const getEnvironment = createSender('contextEnvironment', {});
 export const getLocale = createSender('contextLocale', {});
 export const subscribeLocale = createSubscriber('contextLocale');
 export const getCurrency = createSender('contextCurrency', {});
-export const getShopwareVersion = createSender('contextShopwareVersion', {});
-export const compareIsShopwareVersion = getCompareIsShopwareVersion(getShopwareVersion);
+export const getContenaVersion = createSender('contextContenaVersion', {});
+export const compareIsContenaVersion = getCompareIsContenaVersion(getContenaVersion);
 export const getUserInformation = createSender('contextUserInformation', {});
 export const getUserTimezone = createSender('contextUserTimezone', {});
 export const getAppInformation = createSender('contextAppInformation', {});
@@ -77,9 +77,9 @@ export type contextCurrency = {
 }
 
 /**
- * Get the current Shopware version
+ * Get the current Contena version
  */
-export type contextShopwareVersion = {
+export type contextContenaVersion = {
   responseType: string,
 }
 
@@ -110,10 +110,9 @@ export type contextUserInformation = {
     admin: boolean,
     avatarId: string,
     email: string,
-    firstName: string,
     id: string,
-    lastName: string,
     localeId: string,
+    name: string,
     title: string,
     type: string,
     username: string,

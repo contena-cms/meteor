@@ -48,6 +48,17 @@ test.describe('Main communication test', () => {
     expect(sourceRegistryLength).toEqual(2);
   });
 
+  test('read and compare the Contena version across windows', async ({ page }) => {
+    const { mainFrame, subFrame } = await setup({ page });
+
+    await mainFrame.evaluate(() => {
+      window.sw_internal.handle('contextContenaVersion', () => '6.8.1.0');
+    });
+
+    expect(await subFrame.evaluate(() => window.sw.context.getContenaVersion())).toBe('6.8.1.0');
+    expect(await subFrame.evaluate(() => window.sw.context.compareIsContenaVersion('>', '6.8.0.0'))).toBe(true);
+  });
+
   test('get value from mainFrame', async ({ page }) => {
     const { mainFrame, subFrame } = await setup({ page });
 

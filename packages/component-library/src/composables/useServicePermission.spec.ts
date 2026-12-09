@@ -4,14 +4,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
   mockCan,
-  mockCompareIsShopwareVersion,
+  mockCompareIsContenaVersion,
   mockGrant,
   mockIsGranted,
   mockIsService,
   mockRouterPush,
 } = vi.hoisted(() => ({
   mockCan: vi.fn(),
-  mockCompareIsShopwareVersion: vi.fn(),
+  mockCompareIsContenaVersion: vi.fn(),
   mockGrant: vi.fn(),
   mockIsGranted: vi.fn(),
   mockIsService: vi.fn(),
@@ -20,7 +20,7 @@ const {
 
 vi.mock("@contena-cms/meteor-admin-sdk/es/context", () => ({
   can: mockCan,
-  compareIsShopwareVersion: mockCompareIsShopwareVersion,
+  compareIsContenaVersion: mockCompareIsContenaVersion,
 }));
 
 vi.mock("@contena-cms/meteor-admin-sdk/es/_private/context", () => ({
@@ -39,7 +39,7 @@ vi.mock("@contena-cms/meteor-admin-sdk/es/window", () => ({
 describe("useServicePermission", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockCompareIsShopwareVersion.mockResolvedValue(false);
+    mockCompareIsContenaVersion.mockResolvedValue(false);
     mockIsService.mockResolvedValue(false);
   });
 
@@ -63,12 +63,12 @@ describe("useServicePermission", () => {
   }
 
   it("uses the legacy permission on Shopware versions before 6.7.14.0", async () => {
-    mockCompareIsShopwareVersion.mockResolvedValue(true);
+    mockCompareIsContenaVersion.mockResolvedValue(true);
     mockCan.mockResolvedValue(true);
 
     const { api, wrapper } = await mountHarness();
 
-    expect(mockCompareIsShopwareVersion).toHaveBeenCalledWith("<", "6.7.14.0");
+    expect(mockCompareIsContenaVersion).toHaveBeenCalledWith("<", "6.7.14.0");
     expect(mockCan).toHaveBeenCalledWith("system_config:read");
     expect(api.permissionGranted.value).toBe(true);
     expect(api.isLegacySWVersion.value).toBe(true);
@@ -79,7 +79,7 @@ describe("useServicePermission", () => {
   });
 
   it("shows the permission UI when the legacy permission is not granted", async () => {
-    mockCompareIsShopwareVersion.mockResolvedValue(true);
+    mockCompareIsContenaVersion.mockResolvedValue(true);
     mockCan.mockResolvedValue(false);
 
     const { api, wrapper } = await mountHarness();
@@ -95,7 +95,7 @@ describe("useServicePermission", () => {
 
     const { api, wrapper } = await mountHarness();
 
-    expect(mockCompareIsShopwareVersion).toHaveBeenCalledWith("<", "6.7.14.0");
+    expect(mockCompareIsContenaVersion).toHaveBeenCalledWith("<", "6.7.14.0");
     expect(mockIsGranted).toHaveBeenCalledOnce();
     expect(mockCan).not.toHaveBeenCalled();
     expect(api.permissionGranted.value).toBe(true);
@@ -119,7 +119,7 @@ describe("useServicePermission", () => {
   });
 
   it("does not call the unsupported service context API on legacy versions", async () => {
-    mockCompareIsShopwareVersion.mockResolvedValue(true);
+    mockCompareIsContenaVersion.mockResolvedValue(true);
 
     const { api, wrapper } = await mountHarness();
 
@@ -130,7 +130,7 @@ describe("useServicePermission", () => {
   });
 
   it("uses null when the Shopware version cannot be resolved", async () => {
-    mockCompareIsShopwareVersion.mockRejectedValueOnce(new Error("Version unavailable"));
+    mockCompareIsContenaVersion.mockRejectedValueOnce(new Error("Version unavailable"));
 
     const { api, wrapper } = await mountHarness();
 
@@ -166,7 +166,7 @@ describe("useServicePermission", () => {
   });
 
   it("opens the Shopware Services page when granting on versions before 6.7.14.0", async () => {
-    mockCompareIsShopwareVersion.mockResolvedValue(true);
+    mockCompareIsContenaVersion.mockResolvedValue(true);
 
     const { api, wrapper } = await mountHarness();
 
@@ -191,7 +191,7 @@ describe("useServicePermission", () => {
 
   it("returns without granting while the Shopware version is evaluating", async () => {
     let resolveVersion!: (isLegacy: boolean) => void;
-    mockCompareIsShopwareVersion.mockImplementationOnce(
+    mockCompareIsContenaVersion.mockImplementationOnce(
       () =>
         new Promise<boolean>((resolve) => {
           resolveVersion = resolve;
@@ -218,7 +218,7 @@ describe("useServicePermission", () => {
 
     await api.grant();
 
-    expect(mockCompareIsShopwareVersion).toHaveBeenCalledOnce();
+    expect(mockCompareIsContenaVersion).toHaveBeenCalledOnce();
 
     wrapper.unmount();
   });
@@ -270,7 +270,7 @@ describe("useServicePermission", () => {
 
   it("handles failures while opening the legacy Services page", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
-    mockCompareIsShopwareVersion.mockResolvedValue(true);
+    mockCompareIsContenaVersion.mockResolvedValue(true);
     mockRouterPush.mockRejectedValueOnce(new Error("Route unavailable"));
 
     const { api, wrapper } = await mountHarness();

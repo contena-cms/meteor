@@ -4,7 +4,7 @@ export default defineComponent({
   methods: {
     createNotification() {
       // TODO: Implement a general notification system
-      // return Shopware.State.dispatch('notification/createNotification', notification);
+      // return Contena.State.dispatch('notification/createNotification', notification);
     },
 
     createNotificationSuccess(config: any) {

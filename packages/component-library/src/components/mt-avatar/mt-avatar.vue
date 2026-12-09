@@ -30,26 +30,27 @@ const colors = ["orange", "pink", "yellow", "purple", "red", "blue", "green"] as
 const props = withDefaults(
   defineProps<{
     size?: "2xs" | "xs" | "s" | "m" | "l";
-    firstName?: string;
-    lastName?: string;
+    name?: string;
     imageUrl?: string;
     variant?: "circle" | "square";
   }>(),
   {
     size: "m",
-    firstName: undefined,
-    lastName: undefined,
+    name: undefined,
     imageUrl: undefined,
     variant: "circle",
   },
 );
 
 const avatarInitials = computed(() => {
-  return (props.firstName?.[0] ?? "") + (props.lastName?.[0] ?? "");
+  const words = props.name?.trim().split(/\s+/) ?? [];
+  const first = Array.from(words[0] ?? "")[0] ?? "";
+  const last = words.length > 1 ? Array.from(words[words.length - 1])[0] : "";
+  return first + last;
 });
 
 const color = computed(() => {
-  const nameLength = (props.firstName?.length ?? 0) + (props.lastName?.length ?? 0);
+  const nameLength = props.name?.replace(/\s+/g, "").length ?? 0;
   return colors[nameLength % colors.length];
 });
 </script>

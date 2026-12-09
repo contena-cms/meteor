@@ -1,5 +1,5 @@
 import { createSender } from '../../channel';
-import { compareIsShopwareVersion } from '../../context';
+import { compareIsContenaVersion } from '../../context';
 
 const getServiceContext = createSender('contextIsService', {});
 
@@ -10,8 +10,8 @@ const getServiceContext = createSender('contextIsService', {});
  * @since 6.7.14.0
  */
 export async function isService(): Promise<boolean> {
-  if (await compareIsShopwareVersion('<', '6.7.14.0')) {
-    throw new Error('isService() requires Shopware 6.7.14.0 or newer');
+  if (await compareIsContenaVersion('<', '6.7.14.0')) {
+    throw new Error('isService() requires Contena 6.7.14.0 or newer');
   }
 
   return (await getServiceContext()) ?? false;
