@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.2
+
+### Patch Changes
+
+- Remove the global `cv10` font feature so text uses the default glyphs for its language.
+
 ## 6.0.1
 
 ### Patch Changes
