@@ -11,7 +11,7 @@ import type {
   contextModuleInformation,
   contextUserInformation,
   contextUserTimezone,
-  contextShopId,
+  contextInstallationId,
   contextTheme,
 } from './context';
 import type { uiComponentSectionRenderer } from './ui/component-section/index';
@@ -74,7 +74,7 @@ export interface ContenaMessageTypes {
   contextAppInformation: contextAppInformation,
   contextModuleInformation: contextModuleInformation,
   contextIsService: contextIsService,
-  contextShopId: contextShopId,
+  contextInstallationId: contextInstallationId,
   contextTheme: contextTheme,
   getPageTitle: getPageTitle,
   uiComponentSectionRenderer: uiComponentSectionRenderer,

@@ -105,8 +105,8 @@ export const addPaymentIframe = async (
     shopPlan = options.shopPlan || '';
   }
 
-  const shopId = await context.getShopId();
-  const link = `${baseUrl}/payment?service-name=${name}&service-version=${version}&shop-url=${shopUrl}&sw-version=${options.swVersion}&sw-user-language=${options.swUserLanguage}&shop-plan=${shopPlan}&shop-id=${shopId ?? ''}`;
+  const installationId = await context.getInstallationId();
+  const link = `${baseUrl}/payment?service-name=${name}&service-version=${version}&shop-url=${shopUrl}&sw-version=${options.swVersion}&sw-user-language=${options.swUserLanguage}&shop-plan=${shopPlan}&installation-id=${installationId ?? ''}`;
   const iframeEl = document.createElement('iframe');
   iframeEl.width = '100%';
   iframeEl.height = '100%';

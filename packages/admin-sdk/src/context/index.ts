@@ -16,7 +16,7 @@ export const getUserTimezone = createSender('contextUserTimezone', {});
 export const getAppInformation = createSender('contextAppInformation', {});
 export const can = createACLHelper(getAppInformation);
 export const getModuleInformation = createSender('contextModuleInformation', {});
-export const getShopId = createSender('contextShopId', {});
+export const getInstallationId = createSender('contextInstallationId', {});
 export const getTheme = createSender('contextTheme', {});
 export const subscribeTheme = createSubscriber('contextTheme');
 
@@ -92,6 +92,7 @@ export type contextAppInformation = {
     version: string,
     type: 'app'|'plugin',
     privileges: privileges,
+    inAppPurchases: string[],
   },
 }
 
@@ -140,7 +141,7 @@ export type contextModuleInformation = {
   },
 }
 
-export type contextShopId = {
+export type contextInstallationId = {
   responseType: string|null,
 }
 
