@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.3
+
+### Patch Changes
+
+- Updated dependencies [[`68ef80d`](https://github.com/contena-cms/meteor/commit/68ef80d2cb49725baf9f501fb35ee756bd4e993a)]:
+  - @contena-cms/meteor-admin-sdk@8.0.0
+
 ## 6.0.2
 
 ### Patch Changes
