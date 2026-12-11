@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.0.0
+
+### Major Changes
+
+- [`68ef80d`](https://github.com/contena-cms/meteor/commit/68ef80d2cb49725baf9f501fb35ee756bd4e993a) Thanks [@gxiaosong](https://github.com/gxiaosong)! - Extensions must replace `context.getShopId()` with `context.getInstallationId()` and use a host that handles the `contextInstallationId` message. The installation identifier in extension iframe URLs now uses the `installation-id` query parameter. The app information response type also includes `inAppPurchases`.
+
 ## 7.0.0
 
 ### Major Changes
