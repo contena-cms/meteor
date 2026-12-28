@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.1.0
+
+### Minor Changes
+
+- [#2](https://github.com/contena-cms/meteor/pull/2) [`6804224`](https://github.com/contena-cms/meteor/commit/68042242ab89b41a974e9a731a8410f1c4c8ba16) Thanks [@xgll7](https://github.com/xgll7)! - Added `context.getAclToken()`. This requires a host that implements the `contextAclToken` message.
+
+- [#2](https://github.com/contena-cms/meteor/pull/2) [`6804224`](https://github.com/contena-cms/meteor/commit/68042242ab89b41a974e9a731a8410f1c4c8ba16) Thanks [@xgll7](https://github.com/xgll7)! - Add `data.notifyEntitiesChanged({ changes })`. It tells the Administration which entities the extension changed, as a list of `{ entity, ids, operation }` with the operation `upsert` or `delete`, so built-in Administration views that show one of the changed records can load it again. It sends the new message type `dataNotifyEntitiesChanged` and resolves without data. The types `EntityChange` and `EntityChangeOperation` describe one change and its operation. This requires a host that implements the `dataNotifyEntitiesChanged` message.
+
+- [#2](https://github.com/contena-cms/meteor/pull/2) [`6804224`](https://github.com/contena-cms/meteor/commit/68042242ab89b41a974e9a731a8410f1c4c8ba16) Thanks [@xgll7](https://github.com/xgll7)! - Export the EntityName type from the SDK. Entity select and table declarations now load the extensible entity schema even when imported directly.
+
 ## 8.0.0
 
 ### Major Changes

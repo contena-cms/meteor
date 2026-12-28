@@ -1,6 +1,6 @@
 {
   "name": "@contena-cms/meteor-tokens",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Design Tokens for the Meteor Design System used at Contena",
   "repository": {
     "type": "git",
