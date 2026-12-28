@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Match the Playwright version in pnpm-lock.yaml and ship the same fonts to every run.
     container:
-      image: mcr.microsoft.com/playwright:v1.47.2-noble@sha256:eaf3b07514019399e8292d516e7a7fb93882b2fef2ec0c00db5e7dcf6f68dd14
+      image: mcr.microsoft.com/playwright:v1.47.2-noble
       options: --shm-size=1g
     permissions:
       contents: write
