@@ -48,12 +48,6 @@
 </template>
 
 <script lang="ts">
-/**
- * Displays the permission prompt required to activate a Shopware Service.
- *
- * The banner detects whether the current Administration supports native
- * service permissions and provides the matching grant flow and more-info link.
- */
 export default {
   name: "MtButton",
 };
@@ -110,7 +104,13 @@ const buttonClasses = computed(() => {
   };
 });
 
-const iconSize = computed(() => (props.size === "x-small" ? 8 : props.size === "large" ? 12 : 10));
+const iconSize = computed(() => {
+  if (props.size === "x-small") {
+    return 8;
+  }
+
+  return props.size === "large" ? 12 : 10;
+});
 
 const isInsideTooltip = useIsInsideTooltip();
 </script>
@@ -123,7 +123,6 @@ const isInsideTooltip = useIsInsideTooltip();
   display: inline-grid;
   place-items: center;
   width: max-content;
-  line-height: 1;
   border-radius: var(--border-radius-button);
   padding: var(--scale-size-2) var(--scale-size-24);
   font-size: var(--font-size-xs);

@@ -80,13 +80,17 @@ const swipeDirection = computed(() =>
 );
 
 function setOpen(open: boolean) {
-  if (open !== props.open) emit("update:open", open);
+  if (open !== props.open) {
+    emit("update:open", open);
+  }
 }
 
 /** Reka keeps the position of a swipe that closed the drawer, so it would open again offset. */
 function resetSwipe() {
   const element = panelElement.value;
-  if (!element) return;
+  if (!element) {
+    return;
+  }
 
   element.style.setProperty("--drawer-swipe-movement-x", "0px");
   element.style.setProperty("--drawer-swipe-movement-y", "0px");
@@ -95,7 +99,9 @@ function resetSwipe() {
 
 // A closed drawer stays mounted and is still a reka layer, so it must not touch events of the page.
 function preventDismiss(event: Event) {
-  if (props.open) event.preventDefault();
+  if (props.open) {
+    event.preventDefault();
+  }
 }
 
 /** A closed overlay container, such as a date picker's menu wrapper, has nothing to block. */

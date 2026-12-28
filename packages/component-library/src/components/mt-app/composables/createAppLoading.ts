@@ -24,7 +24,9 @@ export function createAppLoading() {
     pendingCount.value += 1;
 
     return () => {
-      if (isDone) return;
+      if (isDone) {
+        return;
+      }
 
       isDone = true;
       pendingCount.value -= 1;
@@ -36,7 +38,9 @@ export function createAppLoading() {
     clearTimeout(hideTimer);
 
     if (pending) {
-      if (isLoading.value) return;
+      if (isLoading.value) {
+        return;
+      }
 
       showTimer = setTimeout(() => {
         isLoading.value = true;

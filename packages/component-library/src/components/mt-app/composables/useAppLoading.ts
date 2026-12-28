@@ -19,7 +19,9 @@ import { appContextKey } from "../_internal/mt-app-context";
  */
 export function useAppLoading(isLoading: MaybeRefOrGetter<boolean>): void {
   const context = inject(appContextKey, null);
-  if (context === null) return;
+  if (context === null) {
+    return;
+  }
 
   const isActive = ref(true);
   let finishLoading: (() => void) | undefined;
@@ -27,8 +29,9 @@ export function useAppLoading(isLoading: MaybeRefOrGetter<boolean>): void {
   watch(
     () => isActive.value && toValue(isLoading),
     (loading) => {
-      if (loading) finishLoading ??= context.startLoading();
-      else {
+      if (loading) {
+        finishLoading ??= context.startLoading();
+      } else {
         finishLoading?.();
         finishLoading = undefined;
       }

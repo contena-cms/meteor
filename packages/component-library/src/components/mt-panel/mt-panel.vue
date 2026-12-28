@@ -215,7 +215,9 @@ let dragStart: {
 let slideOffset = 0;
 
 function startDrag(event: PointerEvent) {
-  if (event.button !== 0 || dragStart || !root.value) return;
+  if (event.button !== 0 || dragStart || !root.value) {
+    return;
+  }
 
   event.preventDefault();
   (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
@@ -241,7 +243,9 @@ function startDrag(event: PointerEvent) {
 }
 
 function drag(event: PointerEvent) {
-  if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+  if (!dragStart || event.pointerId !== dragStart.pointerId) {
+    return;
+  }
 
   // Without a pressed button, the pointer was released where the handle didn't hear it.
   if (event.buttons === 0) {
@@ -253,30 +257,40 @@ function drag(event: PointerEvent) {
 }
 
 function dropHandle(event: PointerEvent) {
-  if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+  if (!dragStart || event.pointerId !== dragStart.pointerId) {
+    return;
+  }
 
   // The release position counts too, but a click without moving keeps the width as it is.
   const hasMoved = dragWidth.value !== null || event.clientX !== dragStart.x;
-  if (hasMoved) dragTo(event.clientX);
+  if (hasMoved) {
+    dragTo(event.clientX);
+  }
 
   endDrag(isHalfwayOut());
 }
 
 /** Ends a drag that the browser cuts off before the release, as the panel shows it. */
 function interruptDrag(event?: PointerEvent) {
-  if (!dragStart || (event && event.pointerId !== dragStart.pointerId)) return;
+  if (!dragStart || (event && event.pointerId !== dragStart.pointerId)) {
+    return;
+  }
 
   endDrag(isHalfwayOut());
 }
 
 function dragTo(x: number) {
-  if (!dragStart) return;
+  if (!dragStart) {
+    return;
+  }
 
   const distance = x - dragStart.x;
   const next = dragStart.width + (dragStart.growsToTheRight ? distance : -distance);
   dragWidth.value = clamp(next);
 
-  if (!canCloseByDrag.value) return;
+  if (!canCloseByDrag.value) {
+    return;
+  }
 
   // Past its smallest width, the panel slides out with the pointer, as a preview of closing it.
   slideOffset = Math.max(props.minWidth - next, 0);
@@ -288,7 +302,9 @@ function isHalfwayOut() {
 }
 
 function endDrag(closes: boolean) {
-  if (!dragStart) return;
+  if (!dragStart) {
+    return;
+  }
 
   document.documentElement.style.userSelect = dragStart.userSelect;
   document.documentElement.style.cursor = dragStart.cursor;
@@ -306,7 +322,9 @@ function endDrag(closes: boolean) {
 
     // The layout may keep the panel open, for example while a view hides it.
     nextTick(() => {
-      if (context?.isOpen()) closingWidth.value = null;
+      if (context?.isOpen()) {
+        closingWidth.value = null;
+      }
     });
   } else if (draggedWidth !== null) {
     width.value = draggedWidth;
@@ -373,7 +391,9 @@ useResizeObserver(root, ([entry]) => {
 watch(
   () => context?.isOpen(),
   (isOpen) => {
-    if (isOpen) closingWidth.value = null;
+    if (isOpen) {
+      closingWidth.value = null;
+    }
   },
 );
 

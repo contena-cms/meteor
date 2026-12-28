@@ -381,7 +381,9 @@ function registerHeading(element: HTMLElement) {
   heading.value = element;
 
   return () => {
-    if (heading.value === element) heading.value = null;
+    if (heading.value === element) {
+      heading.value = null;
+    }
   };
 }
 
@@ -397,7 +399,9 @@ function updateHeaderBorder() {
   const scrollTop = contentElement.value?.scrollTop ?? 0;
   const next = contentPadding > 0 ? Math.min(scrollTop / contentPadding, 1) : Number(scrollTop > 0);
 
-  if (next === headerBorder) return;
+  if (next === headerBorder) {
+    return;
+  }
 
   headerBorder = next;
   rootElement.value?.style.setProperty("--mt-page-header-border", String(next));
@@ -409,7 +413,9 @@ function scheduleHeaderBorderUpdate() {
 
 // A hidden page has no width. It keeps the last one, so it doesn't switch layouts unseen.
 useResizeObserver(rootElement, ([entry]) => {
-  if (entry?.contentRect.width) pageWidth.value = entry.contentRect.width;
+  if (entry?.contentRect.width) {
+    pageWidth.value = entry.contentRect.width;
+  }
 });
 
 // The padding changes with the page width and with `inset`, which both resize the scroll area.
@@ -443,12 +449,16 @@ watch(
     // Until the observer reports, a registered heading counts as on screen, so the header never
     // flashes.
     isHeadingVisible.value = element !== null;
-    if (!element || !scrollArea) return;
+    if (!element || !scrollArea) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1);
-        if (entry) isHeadingVisible.value = entry.isIntersecting;
+        if (entry) {
+          isHeadingVisible.value = entry.isIntersecting;
+        }
       },
       { root: scrollArea },
     );
@@ -462,7 +472,9 @@ watch(
 // Query and hash changes, such as filters in a panel, keep the drawer open.
 useRouteChange({
   async onNavigate(to, from) {
-    if (to.path !== from.path) panels.closeDrawer();
+    if (to.path !== from.path) {
+      panels.closeDrawer();
+    }
     await nextTick();
 
     scrollToRoute(contentElement.value, to, from);

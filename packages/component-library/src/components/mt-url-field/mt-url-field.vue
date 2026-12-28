@@ -212,7 +212,9 @@ watch(
   (newValue) => {
     // A value set from outside replaces whatever the user is typing. Values the field emitted
     // itself match `url`, so the typed text stays in the input until it loses focus.
-    if ((newValue || "") !== url.value) typedValue.value = null;
+    if ((newValue || "") !== url.value) {
+      typedValue.value = null;
+    }
 
     const result = checkInput(modelValue.value || "");
 
@@ -226,7 +228,9 @@ watch(
   (isLocked) => {
     // A focused input that gets disabled does not fire a blur event, so the typed text is
     // dropped here instead.
-    if (isLocked) typedValue.value = null;
+    if (isLocked) {
+      typedValue.value = null;
+    }
   },
 );
 
@@ -243,7 +247,9 @@ function onInput(event: Event) {
 
   // Nothing re-renders when the normalized value did not change (pasting the URL the field
   // already holds), so the input is brought in line by hand.
-  if (input.value !== displayValue.value) input.value = displayValue.value;
+  if (input.value !== displayValue.value) {
+    input.value = displayValue.value;
+  }
 
   modelValue.value = url.value;
 }

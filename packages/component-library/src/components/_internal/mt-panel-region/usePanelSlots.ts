@@ -34,12 +34,16 @@ export function usePanelSlots<Place extends PanelPlace>(
   }
 
   function registerPanelOptions(place: Place, options: () => PanelOptions) {
-    if (typeof window === "undefined" && !panelSlot(place).options) warnOnServer();
+    if (typeof window === "undefined" && !panelSlot(place).options) {
+      warnOnServer();
+    }
 
     registeredOptions.set(place, options);
 
     return () => {
-      if (registeredOptions.get(place) === options) registeredOptions.delete(place);
+      if (registeredOptions.get(place) === options) {
+        registeredOptions.delete(place);
+      }
     };
   }
 

@@ -20,7 +20,9 @@ export const TestKeepsStartAndEndVisibleWhileScrolling: MtAppSidebarStory = {
     const viewport = canvasElement.querySelector<HTMLElement>(
       ".mt-app-sidebar__body .mt-scroll-area__viewport",
     );
-    if (!viewport) throw new Error("Navigation viewport not found");
+    if (!viewport) {
+      throw new Error("Navigation viewport not found");
+    }
 
     expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
 
@@ -50,7 +52,9 @@ export const TestKeepsWidthNextToWideContent: MtAppSidebarStory = {
   }),
   play: async ({ canvasElement }) => {
     const sidebar = canvasElement.querySelector<HTMLElement>(".mt-app-sidebar");
-    if (!sidebar) throw new Error("Sidebar not found");
+    if (!sidebar) {
+      throw new Error("Sidebar not found");
+    }
 
     expect(sidebar.getBoundingClientRect().width).toBe(320);
   },

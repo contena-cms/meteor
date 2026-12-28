@@ -54,8 +54,11 @@ export function createPanelState<Place extends PanelPlace>({
   function setInlineOpen(place: Place, open: boolean) {
     const panel = panelOpen.get(place);
 
-    if (panel) panel.value = open;
-    else if (hasContent(place)) layoutOpen.set(place, open);
+    if (panel) {
+      panel.value = open;
+    } else if (hasContent(place)) {
+      layoutOpen.set(place, open);
+    }
   }
 
   function registerPanelOpen(place: Place, open: Ref<boolean>) {
@@ -70,7 +73,9 @@ export function createPanelState<Place extends PanelPlace>({
     panelOpen.set(place, open);
 
     return () => {
-      if (panelOpen.get(place) === open) panelOpen.delete(place);
+      if (panelOpen.get(place) === open) {
+        panelOpen.delete(place);
+      }
     };
   }
 
@@ -91,7 +96,9 @@ export function createPanelState<Place extends PanelPlace>({
       return;
     }
 
-    if (canOpenDrawer(place)) drawer.value = place;
+    if (canOpenDrawer(place)) {
+      drawer.value = place;
+    }
   }
 
   function close(place: Place) {
@@ -100,12 +107,17 @@ export function createPanelState<Place extends PanelPlace>({
       return;
     }
 
-    if (drawer.value === place) drawer.value = null;
+    if (drawer.value === place) {
+      drawer.value = null;
+    }
   }
 
   function toggle(place: Place) {
-    if (isOpen(place)) close(place);
-    else open(place);
+    if (isOpen(place)) {
+      close(place);
+    } else {
+      open(place);
+    }
   }
 
   function closeDrawer() {

@@ -101,10 +101,14 @@ let closeTooltip = () => {};
 useEventListener(
   "pointerdown",
   (event) => {
-    if (event.pointerType === "mouse" || !triggerRef.value?.matches(":focus")) return;
+    if (event.pointerType === "mouse" || !triggerRef.value?.matches(":focus")) {
+      return;
+    }
 
     const target = event.target as Element;
-    if (triggerRef.value.contains(target) || target.closest('[role="tooltip"]')) return;
+    if (triggerRef.value.contains(target) || target.closest('[role="tooltip"]')) {
+      return;
+    }
 
     closeTooltip();
   },
@@ -129,11 +133,15 @@ function triggerProps<
     const trigger = event.currentTarget as HTMLElement;
 
     // Inside a <label>, a click on the span would also activate the labelled control
-    if (hasLabel.value) event.preventDefault();
+    if (hasLabel.value) {
+      event.preventDefault();
+    }
 
     // Safari does not focus a button on click, and the tooltip only stays open while its trigger has focus
     trigger.focus();
-    if (trigger.matches(":focus")) tooltipProps.onFocus();
+    if (trigger.matches(":focus")) {
+      tooltipProps.onFocus();
+    }
   }
 
   const describedBy = [tooltipProps["aria-describedby"], attrs["aria-describedby"]]
@@ -153,12 +161,18 @@ function triggerProps<
         }
 
         const isActivationKey = event.key === "Enter" || event.key === " ";
-        if (!hasLabel.value || !isActivationKey) return;
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (!hasLabel.value || !isActivationKey) {
+          return;
+        }
+        if (event.ctrlKey || event.metaKey || event.altKey) {
+          return;
+        }
 
         // The span has no native activation, so it clicks itself like a button would
         event.preventDefault();
-        if (!event.repeat) (event.currentTarget as HTMLElement).click();
+        if (!event.repeat) {
+          (event.currentTarget as HTMLElement).click();
+        }
       },
     },
     attrs,

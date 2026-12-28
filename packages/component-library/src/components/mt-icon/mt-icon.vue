@@ -18,6 +18,11 @@
   />
 </template>
 
+<script lang="ts">
+declare const __MT_ICON_DIMENSIONS__: Record<string, [string, string]>;
+const iconDimensions = __MT_ICON_DIMENSIONS__;
+</script>
+
 <script setup lang="ts">
 import { computed, ref, watch, type CSSProperties } from "vue";
 import { parseIconName } from "@/utils/icon";
@@ -41,9 +46,15 @@ const props = withDefaults(
 
 const iconSvgData = ref(`<svg id="meteor-icon-kit__${props.name}"></svg>`);
 
+const iconInformation = computed(() => parseIconName(props.name, props.mode));
+
 const styles = computed(() => {
+  const { mode, name } = iconInformation.value;
+  const dimensions = iconDimensions[`${mode}-${name}`];
   const styles: CSSProperties = {
     color: props.color,
+    "--mt-icon-width": dimensions?.[0],
+    "--mt-icon-height": dimensions?.[1],
   };
 
   if (props.size) {
@@ -60,8 +71,6 @@ const styles = computed(() => {
 
   return styles;
 });
-
-const iconInformation = computed(() => parseIconName(props.name, props.mode));
 
 function handleFailedImport(detail: string = "") {
   logError(
@@ -104,9 +113,6 @@ watch(
 </script>
 
 <style>
-/* Ships with this component so granular imports (dist/esm/MtIcon.js) keep the icon dimensions */
-@import "@contena-cms/meteor-icon-kit/icons/meteor-icon-kit.css";
-
 .mt-icon {
   display: inline-block;
   vertical-align: middle;
@@ -115,8 +121,8 @@ watch(
   > svg {
     fill: currentColor;
     vertical-align: middle;
-    width: 100%;
-    height: 100%;
+    width: var(--mt-icon-width, 100%);
+    height: var(--mt-icon-height, 100%);
 
     & path,
     & use {

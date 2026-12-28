@@ -202,7 +202,9 @@ const isMobile = computed(
 useResizeObserver(rootElement, ([entry]) => {
   const width = entry?.borderBoxSize?.[0]?.inlineSize ?? entry?.contentRect.width;
 
-  if (width) headerWidth.value = width;
+  if (width) {
+    headerWidth.value = width;
+  }
 });
 
 function onDrawerNavigate(item: NavigationItem) {
@@ -211,11 +213,15 @@ function onDrawerNavigate(item: NavigationItem) {
 }
 
 watch(isDrawerOpen, (open) => {
-  if (open) isDrawerMounted.value = true;
+  if (open) {
+    isDrawerMounted.value = true;
+  }
 });
 
 watch(isMobile, (mobile) => {
-  if (mobile) return;
+  if (mobile) {
+    return;
+  }
 
   isDrawerOpen.value = false;
   isDrawerMounted.value = false;

@@ -45,7 +45,8 @@ function fakeLayout(navWidth = WIDTHS["mt-breadcrumb"]) {
     this: HTMLElement,
   ) {
     const match = Object.keys(WIDTHS).find((className) => this.classList.contains(className));
-    const width = match === "mt-breadcrumb" ? navWidth : match ? WIDTHS[match] : 0;
+    const measuredWidth = match ? WIDTHS[match] : 0;
+    const width = match === "mt-breadcrumb" ? navWidth : measuredWidth;
 
     return { width, height: 0, top: 0, left: 0, right: width, bottom: 0, x: 0, y: 0 } as DOMRect;
   });

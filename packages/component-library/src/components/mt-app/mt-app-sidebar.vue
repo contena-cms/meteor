@@ -85,7 +85,9 @@ const panel = inject(panelContextKey, null);
 
 function onNavigate(item: NavigationItem) {
   // A drawer closes with the choice of a page, also in an app without Vue Router.
-  if (panel?.isDrawer.value) panel.close();
+  if (panel?.isDrawer.value) {
+    panel.close();
+  }
 
   emit("navigate", item);
 }

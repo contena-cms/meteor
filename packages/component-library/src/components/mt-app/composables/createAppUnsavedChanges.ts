@@ -22,8 +22,12 @@ export interface UnsavedChangesSource {
  */
 function isLeaving(source: UnsavedChangesSource, to: RouteLike, from: RouteLike) {
   const record = source.owner && findRenderingRecord(source.owner, from.matched ?? []);
-  if (!record) return to.path !== from.path;
-  if (!to.matched?.includes(record)) return true;
+  if (!record) {
+    return to.path !== from.path;
+  }
+  if (!to.matched?.includes(record)) {
+    return true;
+  }
 
   const paramNames = Array.from(record.path.matchAll(/:(\w+)/g), ([, name]) => name);
 
@@ -56,7 +60,9 @@ export function createAppUnsavedChanges() {
   }
 
   function askToDiscard(): Promise<boolean> {
-    if (pending.value) return pending.value.promise;
+    if (pending.value) {
+      return pending.value.promise;
+    }
 
     let resolve: (discard: boolean) => void = () => undefined;
     const promise = new Promise<boolean>((done) => (resolve = done));

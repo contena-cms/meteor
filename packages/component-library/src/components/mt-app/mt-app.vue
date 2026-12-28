@@ -362,8 +362,12 @@ function hasTrigger(panel: MtAppPanel) {
  * asks for `contentFrame: false` and nothing else is visible.
  */
 function isFrameless() {
-  if (!hasSlot("default")) return false;
-  if (!hasSlot("header") && !PANELS.some(hasSlot)) return true;
+  if (!hasSlot("default")) {
+    return false;
+  }
+  if (!hasSlot("header") && !PANELS.some(hasSlot)) {
+    return true;
+  }
 
   const isHeaderVisible = hasSlot("header") && !hiddenRegions.value.header;
   const isPanelVisible = PANELS.some(
@@ -387,13 +391,17 @@ function focusBelowAnnouncement() {
 
 /** The closed announcement stays while it slides out, so the region below takes over its focus at once. */
 function onAnnouncementLeave(element: Element) {
-  if (element.contains(document.activeElement)) focusBelowAnnouncement();
+  if (element.contains(document.activeElement)) {
+    focusBelowAnnouncement();
+  }
   (element as HTMLElement).inert = true;
 }
 
 /** Closing the confirmation in any other way than discarding keeps the changes. */
 function onLeaveDialogChange(open: boolean) {
-  if (!open) answerLeave(false);
+  if (!open) {
+    answerLeave(false);
+  }
 }
 
 /**
@@ -401,7 +409,9 @@ function onLeaveDialogChange(open: boolean) {
  * sets its title later, such as after loading its data, is announced once the title changes.
  */
 function announcePage() {
-  if (document.title === announcedTitle) return;
+  if (document.title === announcedTitle) {
+    return;
+  }
 
   awaitsTitle = false;
   announcedTitle = document.title;
@@ -410,7 +420,9 @@ function announcePage() {
 
 // An app has either a header or a navigation. With both, the shell still renders both and warns.
 function warnAboutHeaderAndNavigation() {
-  if (!hasSlot("header") || !hasSlot("navigation")) return;
+  if (!hasSlot("header") || !hasSlot("navigation")) {
+    return;
+  }
 
   warn("mt-app", "The header and navigation slots are both filled. Use either one, not both.");
 }
@@ -433,7 +445,9 @@ onMounted(() => {
 
 watch(hiddenRegions, (hidden) => {
   const drawer = panels.drawer.value;
-  if (drawer && hidden[drawer]) panels.closeDrawer();
+  if (drawer && hidden[drawer]) {
+    panels.closeDrawer();
+  }
 });
 
 watch(
@@ -500,7 +514,9 @@ onMounted(() => {
 useMutationObserver(
   () => (isMounted.value ? document.head : null),
   () => {
-    if (awaitsTitle) announcePage();
+    if (awaitsTitle) {
+      announcePage();
+    }
   },
   { childList: true, subtree: true, characterData: true },
 );
@@ -528,14 +544,18 @@ provide(appContextKey, {
   registerPlacedTrigger,
   triggerOf,
   panelTrigger(panel, region) {
-    if (!hasTrigger(panel) || !showsTrigger(panel, region)) return undefined;
+    if (!hasTrigger(panel) || !showsTrigger(panel, region)) {
+      return undefined;
+    }
 
     return triggerOf(panel);
   },
   isResizing,
 });
 
-if (props.applyTheme) useTheme();
+if (props.applyTheme) {
+  useTheme();
+}
 
 provideFutureFlags(() => ({ all: true, ...props.future }));
 

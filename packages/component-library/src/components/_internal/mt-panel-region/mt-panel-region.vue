@@ -130,7 +130,9 @@ function skipSlide() {
 /** Whether the panel holds the focus: its content, or its drawer, which takes the focus when it opens. */
 function containsFocus() {
   const active = document.activeElement;
-  if (!active) return false;
+  if (!active) {
+    return false;
+  }
 
   return Boolean(
     host.value?.contains(active) || document.getElementById(props.id)?.contains(active),
@@ -141,7 +143,9 @@ function containsFocus() {
 function placeContent() {
   const target = isDrawer.value && drawerBody.value ? drawerBody.value : inline.value;
 
-  if (host.value && target && host.value.parentElement !== target) target.append(host.value);
+  if (host.value && target && host.value.parentElement !== target) {
+    target.append(host.value);
+  }
 }
 
 /** The panel slides as far as it is wide, and over the gap next to it. */
@@ -166,7 +170,9 @@ function slideOut(offset: number) {
 /** The settle is shorter the less is left of the slide. */
 function release(close: boolean) {
   const offset = dragOffset.value;
-  if (!close && offset === 0) return;
+  if (!close && offset === 0) {
+    return;
+  }
 
   const distance = inline.value ? slideDistance(inline.value) : offset;
   const left = close ? distance - offset : offset;
@@ -189,7 +195,9 @@ function release(close: boolean) {
 
   // The layout may keep the panel open, for example while a view hides it.
   nextTick(() => {
-    if (!props.hiddenInline) dragOffset.value = 0;
+    if (!props.hiddenInline) {
+      dragOffset.value = 0;
+    }
   });
 }
 
@@ -223,7 +231,9 @@ provide(panelContextKey, {
 watch(
   isDrawer,
   () => {
-    if (containsFocus()) nextTick(props.controller.focusContent);
+    if (containsFocus()) {
+      nextTick(props.controller.focusContent);
+    }
   },
   { flush: "sync" },
 );
@@ -232,7 +242,9 @@ watch(
 watch(
   isDrawer,
   (drawer) => {
-    if (!drawer) placeContent();
+    if (!drawer) {
+      placeContent();
+    }
   },
   { flush: "sync" },
 );
@@ -242,7 +254,9 @@ watch([isDrawer, drawerBody], placeContent, { flush: "post" });
 watch(
   () => props.hiddenInline,
   (hidden) => {
-    if (hidden && !isDrawer.value && containsFocus()) nextTick(props.controller.focusContent);
+    if (hidden && !isDrawer.value && containsFocus()) {
+      nextTick(props.controller.focusContent);
+    }
   },
 );
 
@@ -252,8 +266,12 @@ onBeforeUnmount(() => {
   clearTimeout(settleTimeout);
 
   const holdsFocus = containsFocus();
-  if (isDrawerOpen.value) props.controller.close(props.place);
-  if (holdsFocus) props.controller.focusContent();
+  if (isDrawerOpen.value) {
+    props.controller.close(props.place);
+  }
+  if (holdsFocus) {
+    props.controller.focusContent();
+  }
   props.controller.forgetPanelOpen(props.place);
 });
 </script>

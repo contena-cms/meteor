@@ -31,14 +31,20 @@ export function findSlotComponent(node: VNodeChild, marker: string): VNode | und
   if (Array.isArray(node)) {
     for (const child of node) {
       const found = findSlotComponent(child, marker);
-      if (found) return found;
+      if (found) {
+        return found;
+      }
     }
 
     return undefined;
   }
 
-  if (!isVNode(node)) return undefined;
-  if (node.type === Fragment) return findSlotComponent(node.children as VNodeChild, marker);
+  if (!isVNode(node)) {
+    return undefined;
+  }
+  if (node.type === Fragment) {
+    return findSlotComponent(node.children as VNodeChild, marker);
+  }
 
   return typeof node.type === "object" && marker in node.type ? node : undefined;
 }
@@ -64,7 +70,9 @@ export function useRenderCache<T>(read: () => T): () => T {
 
       const next = JSON.stringify(cached.value);
       // Triggered without reading it, as a read here would make the component render again.
-      if (snapshot !== undefined && next !== snapshot) triggerRef(changes);
+      if (snapshot !== undefined && next !== snapshot) {
+        triggerRef(changes);
+      }
       snapshot = next;
     }
 

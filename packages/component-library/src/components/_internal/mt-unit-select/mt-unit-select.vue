@@ -170,7 +170,9 @@ const navigateWithKeyboard = (event: KeyboardEvent) => {
 // Captured, so Escape closes the open dropdown before an overlay around it, such as a drawer, sees
 // the key.
 const closeOnEscape = (event: KeyboardEvent) => {
-  if (!isOpen.value || event.key !== "Escape") return;
+  if (!isOpen.value || event.key !== "Escape") {
+    return;
+  }
 
   event.preventDefault();
   closeDropdown();

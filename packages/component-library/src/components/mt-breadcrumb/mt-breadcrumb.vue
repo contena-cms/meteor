@@ -257,7 +257,9 @@ function linkAttributes(item: BreadcrumbItem) {
 
 /** A link to the crumb's page, or a label: the current page, or a crumb without destination. */
 function crumbAttributes(item: BreadcrumbItem, index: number) {
-  if (isLink(item, index)) return { class: "mt-breadcrumb__link", ...linkAttributes(item) };
+  if (isLink(item, index)) {
+    return { class: "mt-breadcrumb__link", ...linkAttributes(item) };
+  }
 
   return {
     class: "mt-breadcrumb__label",
@@ -279,7 +281,9 @@ function requestLayout() {
 // so a page that hides its title right after rendering or navigating doesn't fade it.
 function settle() {
   isSettled.value = false;
-  if (settleFrame !== undefined) window.cancelAnimationFrame(settleFrame);
+  if (settleFrame !== undefined) {
+    window.cancelAnimationFrame(settleFrame);
+  }
 
   // The first frame runs before the next paint, the second one after it.
   settleFrame = window.requestAnimationFrame(() => {
@@ -409,7 +413,9 @@ onUpdated(requestLayout);
 onBeforeUnmount(() => {
   unmounted = true;
   if (frame !== undefined) window.cancelAnimationFrame(frame);
-  if (settleFrame !== undefined) window.cancelAnimationFrame(settleFrame);
+  if (settleFrame !== undefined) {
+    window.cancelAnimationFrame(settleFrame);
+  }
 });
 </script>
 

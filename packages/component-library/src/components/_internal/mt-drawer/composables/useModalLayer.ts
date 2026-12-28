@@ -32,7 +32,9 @@ function acquireInert(element: Element): boolean {
   const references = inertReferences.get(element);
 
   if (references === undefined) {
-    if (element.hasAttribute("inert")) return false;
+    if (element.hasAttribute("inert")) {
+      return false;
+    }
 
     element.setAttribute("inert", "");
   }
@@ -43,7 +45,9 @@ function acquireInert(element: Element): boolean {
 
 function releaseInert(element: Element) {
   const references = inertReferences.get(element);
-  if (references === undefined) return;
+  if (references === undefined) {
+    return;
+  }
 
   if (references > 1) {
     inertReferences.set(element, references - 1);
@@ -89,21 +93,29 @@ export function useModalLayer(options: UseModalLayerOptions): void {
   let previousFocus: HTMLElement | null = null;
 
   function onEscape(event: KeyboardEvent) {
-    if (event.key !== "Escape" || event.defaultPrevented) return;
-    if (activeLayers[activeLayers.length - 1] !== layer) return;
+    if (event.key !== "Escape" || event.defaultPrevented) {
+      return;
+    }
+    if (activeLayers[activeLayers.length - 1] !== layer) {
+      return;
+    }
 
     const panel = options.panel.value;
     const target = event.target;
     const isFocusLost =
       target === document || target === document.body || target === document.documentElement;
-    if (!panel || !(isFocusLost || (target instanceof Node && panel.contains(target)))) return;
+    if (!panel || !(isFocusLost || (target instanceof Node && panel.contains(target)))) {
+      return;
+    }
 
     event.preventDefault();
     options.onEscape();
   }
 
   function activate() {
-    if (isActivated) return;
+    if (isActivated) {
+      return;
+    }
     isActivated = true;
 
     previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -111,14 +123,18 @@ export function useModalLayer(options: UseModalLayerOptions): void {
     document.addEventListener("keydown", onEscape);
 
     for (const element of options.inertTargets?.() ?? []) {
-      if (element && acquireInert(element)) acquired.push(element);
+      if (element && acquireInert(element)) {
+        acquired.push(element);
+      }
     }
 
     options.panel.value?.focus({ preventScroll: true });
   }
 
   function deactivate() {
-    if (!isActivated) return;
+    if (!isActivated) {
+      return;
+    }
     isActivated = false;
 
     activeLayers.splice(activeLayers.indexOf(layer), 1);
@@ -135,21 +151,28 @@ export function useModalLayer(options: UseModalLayerOptions): void {
     const isFocusInLayer =
       !active || active === document.body || Boolean(options.panel.value?.contains(active));
 
-    if (target?.isConnected && isFocusInLayer) target.focus({ preventScroll: true });
+    if (target?.isConnected && isFocusInLayer) {
+      target.focus({ preventScroll: true });
+    }
   }
 
   // Focusing an element that is still inert or hidden has no effect.
   watch(
     options.active,
     (isActive, wasActive) => {
-      if (isActive) activate();
-      else if (wasActive) deactivate();
+      if (isActive) {
+        activate();
+      } else if (wasActive) {
+        deactivate();
+      }
     },
     { flush: "post" },
   );
 
   onMounted(() => {
-    if (options.active.value) activate();
+    if (options.active.value) {
+      activate();
+    }
   });
 
   onScopeDispose(deactivate);

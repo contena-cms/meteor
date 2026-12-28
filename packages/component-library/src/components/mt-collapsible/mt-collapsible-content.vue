@@ -51,7 +51,9 @@ function isShown() {
 /** A cancel also arrives for the animation that the next one replaces, which must keep the class. */
 function onAnimationCancel(event: AnimationEvent) {
   const current = root.open.value ? "mt-collapsible-slide-down" : "mt-collapsible-slide-up";
-  if (event.animationName === current) isAnimated.value = false;
+  if (event.animationName === current) {
+    isAnimated.value = false;
+  }
 }
 
 // Sync, so the class is in place when Reka looks for the closing animation before it removes the

@@ -72,7 +72,9 @@ export function useRouteChange({ onStart, onEnd, onNavigate }: UseRouteChangeOpt
   let unsubscribe: (() => void)[] = [];
 
   onMounted(() => {
-    if (typeof router?.afterEach !== "function") return;
+    if (typeof router?.afterEach !== "function") {
+      return;
+    }
 
     unsubscribe = [
       onStart && router.beforeEach?.(() => onStart()),
@@ -80,8 +82,12 @@ export function useRouteChange({ onStart, onEnd, onNavigate }: UseRouteChangeOpt
         router.afterEach((to, from, failure) => {
           const type = (failure as { type?: unknown } | undefined)?.type;
 
-          if (type !== CANCELLED_NAVIGATION) onEnd?.();
-          if (!failure || type === DUPLICATED_NAVIGATION) onNavigate?.(to, from);
+          if (type !== CANCELLED_NAVIGATION) {
+            onEnd?.();
+          }
+          if (!failure || type === DUPLICATED_NAVIGATION) {
+            onNavigate?.(to, from);
+          }
         }),
       // Vue Router stops logging navigation errors as soon as a handler exists.
       onEnd &&
@@ -107,7 +113,9 @@ export function useRouteGuard(guard: (to: RouteLike, from: RouteLike) => RouteGu
   let stop: (() => void) | undefined;
 
   onMounted(() => {
-    if (typeof router?.beforeEach === "function") stop = router.beforeEach(guard);
+    if (typeof router?.beforeEach === "function") {
+      stop = router.beforeEach(guard);
+    }
   });
 
   onBeforeUnmount(() => {
@@ -164,11 +172,16 @@ export function useRouterBack(): (fallback: unknown) => void {
   const router = findRouter();
 
   return (fallback) => {
-    if (typeof router?.push !== "function") return;
+    if (typeof router?.push !== "function") {
+      return;
+    }
 
     // Vue Router keeps the previous location of the app in the history state.
-    if (router.options?.history?.state?.back && typeof router.back === "function") router.back();
-    else void router.push(fallback);
+    if (router.options?.history?.state?.back && typeof router.back === "function") {
+      router.back();
+    } else {
+      void router.push(fallback);
+    }
   };
 }
 
@@ -177,12 +190,17 @@ export function useRouterBack(): (fallback: unknown) => void {
  * do for a window.
  */
 export function scrollToRoute(scrollArea: HTMLElement | null, to: RouteLike, from: RouteLike) {
-  if (!scrollArea) return;
+  if (!scrollArea) {
+    return;
+  }
 
   const target = to.hash ? document.getElementById(to.hash.slice(1)) : null;
 
-  if (target && scrollArea.contains(target)) target.scrollIntoView();
-  else if (to.path !== from.path) scrollArea.scrollTop = 0;
+  if (target && scrollArea.contains(target)) {
+    target.scrollIntoView();
+  } else if (to.path !== from.path) {
+    scrollArea.scrollTop = 0;
+  }
 }
 
 /**
@@ -201,14 +219,18 @@ export function useActiveRouteItem<T extends { to?: unknown }>(
     const route = router?.currentRoute?.value;
 
     // Until its first navigation completes, Vue Router's route is `/` without a matched record
-    if (!route?.matched?.length || typeof router?.resolve !== "function") return undefined;
+    if (!route?.matched?.length || typeof router?.resolve !== "function") {
+      return undefined;
+    }
 
     const currentPath = normalizePath(route.path);
     let activeItem: T | undefined;
     let longestPath = -1;
 
     for (const item of items()) {
-      if (item.to === undefined) continue;
+      if (item.to === undefined) {
+        continue;
+      }
 
       let path: string;
 

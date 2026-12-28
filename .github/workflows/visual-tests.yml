@@ -11,7 +11,8 @@ jobs:
   storybook-tests:
     name: Visual tests
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    # Use the Ubuntu version supported by the workspace Playwright browsers.
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -28,11 +29,8 @@ jobs:
       - name: Install dependencies
         run: pnpm i --frozen-lockfile --prefer-offline
 
-      - name: Install Playwright dependencies
-        run: pnpm dlx playwright install-deps
-
-      - name: Install Playwright
-        run: pnpm dlx playwright@1.47.2 install
+      - name: Install Playwright and browser dependencies
+        run: pnpm exec playwright install --with-deps
 
       - name: Build dependencies
         run: pnpm turbo run build --filter=@contena-cms/meteor-component-library

@@ -37,10 +37,14 @@ function format(source: string, message: string) {
  * @param source The component, composable or directive, for example `mt-app` or `v-tooltip`.
  */
 export function warn(source: string, message: string): void {
-  if (isProduction()) return;
+  if (isProduction()) {
+    return;
+  }
 
   const text = format(source, message);
-  if (shownWarnings.has(text)) return;
+  if (shownWarnings.has(text)) {
+    return;
+  }
 
   shownWarnings.add(text);
   console.warn(text);
@@ -72,8 +76,11 @@ export function deprecate(source: string, name: string, replacement?: string): v
 export function logError(source: string, message: string, error?: unknown): void {
   const text = format(source, message);
 
-  if (error === undefined) console.error(text);
-  else console.error(text, error);
+  if (error === undefined) {
+    console.error(text);
+  } else {
+    console.error(text, error);
+  }
 }
 
 /**

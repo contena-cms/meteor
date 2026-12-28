@@ -155,7 +155,9 @@ describe("src/app/component/navigation/mt-tabs", () => {
       vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (
         this: HTMLElement,
       ) {
-        if (this.getAttribute("role") === "tablist") return 500;
+        if (this.getAttribute("role") === "tablist") {
+          return 500;
+        }
         if (this.hasAttribute("data-priority-plus")) {
           return (this.dataset.text ?? "").length * widthPerCharacter;
         }
@@ -167,7 +169,9 @@ describe("src/app/component/navigation/mt-tabs", () => {
       vi.spyOn(window, "getComputedStyle").mockImplementation((element, pseudoElement) => {
         return new Proxy(getComputedStyle(element, pseudoElement), {
           get(styles, property) {
-            if (property === "marginLeft" || property === "marginRight") return "0px";
+            if (property === "marginLeft" || property === "marginRight") {
+              return "0px";
+            }
 
             const value = Reflect.get(styles, property);
             return typeof value === "function" ? value.bind(styles) : value;

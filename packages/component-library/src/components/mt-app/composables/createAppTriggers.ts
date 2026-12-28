@@ -44,7 +44,9 @@ export function createAppTriggers(isHeaderShown: () => boolean) {
 
   /** Whether the shell's component in the region shows the panel's trigger. */
   function showsTrigger(panel: MtAppPanel, region: AppTriggerRegion) {
-    if (isPlaced[panel].value) return false;
+    if (isPlaced[panel].value) {
+      return false;
+    }
 
     return region === "header" ? isHeaderShown() : !isInHeader[panel].value;
   }

@@ -263,7 +263,9 @@ export default defineComponent({
     },
 
     collapseOnEscape(event: KeyboardEvent) {
-      if (this.expanded) event.preventDefault();
+      if (this.expanded) {
+        event.preventDefault();
+      }
       this.collapse(event);
     },
 

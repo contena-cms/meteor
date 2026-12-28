@@ -6,15 +6,23 @@ import vue from "@vitejs/plugin-vue";
 // @ts-expect-error - not typed
 import svg from "vite-plugin-svgstring";
 import dts from "vite-plugin-dts";
-import { emitInterFontAssets, getAllComponents, libInjectCss, toPascalCase } from "./build/helper";
+import {
+  emitInterFontAssets,
+  getAllComponents,
+  libInjectCss,
+  writeComponentDeclarations,
+  readIconDimensions,
+} from "./build/helper";
 
 // Get all components and their paths
 const allComponents = getAllComponents();
+const declarationDirs = ["dist/esm", "dist/common"];
 
 export const external = ["vue", "apexcharts", "vue-i18n"];
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: { __MT_ICON_DIMENSIONS__: JSON.stringify(readIconDimensions()) },
   plugins: [
     // Drops template comments in development too, as the production build does, so a comment can't
     // turn a single-root template into a fragment in Storybook and the tests. Consumer templates keep
@@ -22,7 +30,7 @@ export default defineConfig({
     vue({ template: { compilerOptions: { comments: false } } }),
     svg(),
     dts({
-      outDir: ["dist/esm", "dist/common"],
+      outDir: declarationDirs,
       cleanVueFileName: true,
       copyDtsFiles: true,
       tsconfigPath: path.resolve(__dirname, "tsconfig.vitest.json"),
@@ -44,33 +52,8 @@ export default defineConfig({
         "**/*.spec.js",
         "**/__tests__/**",
       ],
-      beforeWriteFile: (filePath, content) => {
-        // Check if this is a component .d.ts file that needs to be flattened
-        // filePath is an absolute path, so we need to handle it accordingly
-        if (!filePath.endsWith(".d.ts")) return;
-
-        // Check if it's in esm or common directory
-        const esmMatch = filePath.match(/\/dist\/esm\/(.+)\.d\.ts$/);
-        const commonMatch = filePath.match(/\/dist\/common\/(.+)\.d\.ts$/);
-
-        if (!esmMatch && !commonMatch) return;
-
-        const match = esmMatch || commonMatch;
-        const format = esmMatch ? "esm" : "common";
-        const relativePath = match?.[1]; // e.g., "components/form/mt-button/mt-button"
-
-        // Extract the component file name (e.g., "mt-button" from "components/form/mt-button/mt-button")
-        const fileName = relativePath ? path.basename(relativePath) : "";
-        const pascalCaseName = toPascalCase(fileName);
-
-        // Check if this component is in our allComponents entries
-        if (allComponents[pascalCaseName]) {
-          // Transform to flat structure: /absolute/path/dist/esm/MtButton.d.ts
-          const distIndex = filePath.indexOf("/dist/");
-          const basePath = filePath.substring(0, distIndex);
-          const newFilePath = `${basePath}/dist/${format}/${pascalCaseName}.d.ts`;
-          return { filePath: newFilePath };
-        }
+      afterBuild() {
+        writeComponentDeclarations(allComponents, declarationDirs);
       },
     }),
     libInjectCss(),

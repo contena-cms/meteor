@@ -66,7 +66,9 @@ function releaseWhenDetached(element: HTMLElement | null, release: () => void) {
   }
 
   const observer = new MutationObserver(() => {
-    if (element.isConnected) return;
+    if (element.isConnected) {
+      return;
+    }
 
     observer.disconnect();
     release();

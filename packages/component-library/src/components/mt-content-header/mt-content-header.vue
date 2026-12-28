@@ -47,7 +47,9 @@ let unregisterHeading: (() => void) | undefined;
 
 onMounted(() => {
   const element: unknown = heading.value?.$el;
-  if (element instanceof HTMLElement) unregisterHeading = page?.registerHeading(element);
+  if (element instanceof HTMLElement) {
+    unregisterHeading = page?.registerHeading(element);
+  }
 });
 
 onBeforeUnmount(() => unregisterHeading?.());

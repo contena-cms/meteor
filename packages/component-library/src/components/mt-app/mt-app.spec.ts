@@ -176,7 +176,9 @@ describe("mt-app", () => {
     // Most tests fill every slot, so they leave out the warning about the header and the navigation.
     const warn = console.warn;
     vi.spyOn(console, "warn").mockImplementation((...args: unknown[]) => {
-      if (!String(args[0]).includes(headerAndNavigationWarning)) warn(...args);
+      if (!String(args[0]).includes(headerAndNavigationWarning)) {
+        warn(...args);
+      }
     });
   });
 
@@ -1152,8 +1154,12 @@ describe("mt-app", () => {
           ...allSlots,
           default: () => [h(Probe)],
           sidebar: () => {
-            if (content.value === "none") return [];
-            if (content.value === "plain") return h("div", "Tools");
+            if (content.value === "none") {
+              return [];
+            }
+            if (content.value === "plain") {
+              return h("div", "Tools");
+            }
 
             return h(
               MtPanel,
@@ -1466,7 +1472,9 @@ describe("mt-app", () => {
       const observer = new MutationObserver((records) =>
         records.forEach((record) =>
           record.addedNodes.forEach((node) => {
-            if (node instanceof Element && node.matches("header")) renderedHeaders.push(node);
+            if (node instanceof Element && node.matches("header")) {
+              renderedHeaders.push(node);
+            }
           }),
         ),
       );
@@ -1577,7 +1585,9 @@ describe("mt-app", () => {
             h(KeepAlive, () =>
               h(page.value, {
                 ref: (instance: unknown) => {
-                  if (page.value === Editor && instance) record.instances.default = instance;
+                  if (page.value === Editor && instance) {
+                    record.instances.default = instance;
+                  }
                 },
               }),
             ),

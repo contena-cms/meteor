@@ -56,7 +56,9 @@ export const appTriggerRegionKey = Symbol(
  */
 export function useAppRegistration(register: (app: AppContext) => () => void): void {
   const app = inject(appContextKey, null);
-  if (app === null) return;
+  if (app === null) {
+    return;
+  }
 
   useRegistration(() => register(app));
 }
@@ -77,11 +79,15 @@ export function useAppPanelTrigger(
   const app = inject(appContextKey, null);
   const region = inject(appTriggerRegionKey, "page");
 
-  if (region === "header") useAppRegistration((app) => app.registerHeaderTrigger(panel));
+  if (region === "header") {
+    useAppRegistration((app) => app.registerHeaderTrigger(panel));
+  }
 
   return computed(() => {
     const trigger = app?.panelTrigger(panel(), region);
-    if (!app || !trigger) return undefined;
+    if (!app || !trigger) {
+      return undefined;
+    }
 
     return { ...trigger, expanded: app.isOpen(panel()), toggle: () => app.toggle(panel()) };
   });

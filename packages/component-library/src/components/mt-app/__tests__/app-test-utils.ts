@@ -17,7 +17,9 @@ export function stubMatchMedia(width = 1440) {
     vi.fn((query: string) => {
       const maxWidth = Number(/\(width < ([\d.]+)px\)/.exec(query)?.[1] ?? NaN);
       const listeners = new Set<MediaListener>();
-      if (!Number.isNaN(maxWidth)) widthQueries.push({ maxWidth, listeners });
+      if (!Number.isNaN(maxWidth)) {
+        widthQueries.push({ maxWidth, listeners });
+      }
 
       return {
         get matches() {
