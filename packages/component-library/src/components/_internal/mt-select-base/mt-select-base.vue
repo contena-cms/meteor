@@ -27,7 +27,7 @@
         @click="expand"
         @focus="expand"
         @keydown.tab="collapse"
-        @keydown.esc="collapse"
+        @keydown.esc="collapseOnEscape"
       >
         <slot name="mt-select-selection" v-bind="{ identification, disabled, expand, collapse }" />
       </div>
@@ -262,6 +262,13 @@ export default defineComponent({
       this.$emit("select-expanded");
     },
 
+    collapseOnEscape(event: KeyboardEvent) {
+      if (this.expanded) {
+        event.preventDefault();
+      }
+      this.collapse(event);
+    },
+
     collapse(event?: Event) {
       document.removeEventListener("click", this.listenToClickOutside);
       this.expanded = false;
@@ -372,8 +379,8 @@ export default defineComponent({
   position: relative;
   padding: 0 var(--scale-size-8);
   border: none;
-  font-size: var(--font-size-s);
-  line-height: var(--font-line-height-s);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
   font-family: var(--font-family-body);
   color: var(--color-icon-primary-default);
   outline: none;
@@ -413,8 +420,8 @@ export default defineComponent({
   border: 0 solid transparent;
   color: var(--color-icon-primary-default);
   cursor: pointer;
-  width: var(--scale-size-32);
-  height: var(--scale-size-32);
+  width: calc(var(--mt-control-height) - var(--scale-size-8));
+  height: calc(var(--mt-control-height) - var(--scale-size-8));
   border-radius: var(--border-radius-xs);
 
   &:hover,
@@ -471,7 +478,7 @@ export default defineComponent({
 }
 
 .mt-select.mt-select--small .mt-block-field__block {
-  min-height: var(--scale-size-32);
+  min-height: var(--mt-control-height-small);
 }
 
 /* Vue.js transitions */

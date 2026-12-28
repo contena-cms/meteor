@@ -90,7 +90,7 @@ function onChange() {
   display: flex;
   align-items: flex-start;
   gap: var(--scale-size-12);
-  padding: var(--scale-size-20);
+  padding: var(--scale-size-12);
   border: 1px solid var(--color-border-primary-default);
   border-radius: var(--border-radius-xs);
   background: var(--color-background-primary-default);
@@ -115,10 +115,12 @@ function onChange() {
   }
 }
 
+/* As tall as the first line of the label, so the radio stays centered on it when the label wraps */
 .mt-radio-group-card-item__indicator {
   display: flex;
+  align-items: center;
   flex-shrink: 0;
-  padding-top: calc((var(--font-line-height-xs) - var(--scale-size-16)) / 2);
+  height: var(--font-line-height-xs);
 }
 
 .mt-radio-group-card-item

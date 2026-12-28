@@ -9,9 +9,13 @@ on:
 
 jobs:
   storybook-tests:
-    name: Storybook Tests
+    name: Visual tests
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # Match the Playwright version in pnpm-lock.yaml and ship the same fonts to every run.
+    container:
+      image: mcr.microsoft.com/playwright:v1.47.2-noble
+      options: --shm-size=1g
     permissions:
       contents: write
     steps:
@@ -28,19 +32,13 @@ jobs:
       - name: Install dependencies
         run: pnpm i --frozen-lockfile --prefer-offline
 
-      - name: Install Playwright dependencies
-        run: pnpm dlx playwright install-deps
-
-      - name: Install Playwright
-        run: pnpm dlx playwright@1.47.2 install
-
       - name: Build dependencies
         run: pnpm turbo run build --filter=@contena-cms/meteor-component-library
 
       - name: Build storybook
         run: pnpm --filter @contena-cms/meteor-component-library run build:storybook --test
 
-      - name: Run Tests
+      - name: Run tests
         if: ${{ github.event_name != 'workflow_dispatch' }}
         run: |
           npx concurrently --kill-others --success first --names "SB,TEST"  --hide "SB" --prefix-colors "magenta,blue" \
@@ -61,8 +59,13 @@ jobs:
           name: visual-test-diffs
           path: ./packages/component-library/__snapshots__
 
+      - name: Trust the checked-out workspace inside the test container
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Commit update snapshots
         if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "update snapshots"
+          file_pattern: "packages/component-library/__snapshots__/*.png"

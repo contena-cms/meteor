@@ -1,5 +1,5 @@
 import { Dictionary } from '../../dictionary/domain/Dictionary.js';
-import { Deliverable } from './Deliverable.js';
+import { Deliverable, formatStringToken } from './Deliverable.js';
 
 type Options = {
   selector: string;
@@ -52,7 +52,7 @@ export class CSSDeliverable implements Deliverable {
           return `--${variableName}: ${resolvedValue.toString()};`;
         }
 
-        return `--${variableName}: '${resolvedValue}';`;
+        return `--${variableName}: ${formatStringToken(variableName, resolvedValue)};`;
       },
     );
 

@@ -1,5 +1,5 @@
 import { Dictionary } from '../../dictionary/domain/Dictionary.js';
-import { Deliverable } from './Deliverable.js';
+import { Deliverable, formatStringToken } from './Deliverable.js';
 
 type Options = {
   additionalDictionaries?: Dictionary[];
@@ -110,7 +110,7 @@ ${INDENTATION}color-scheme: dark;
       return value.toString();
     }
 
-    return `'${value}'`;
+    return formatStringToken(variableName, value);
   }
 
   private resolveAliasedTokenValue(

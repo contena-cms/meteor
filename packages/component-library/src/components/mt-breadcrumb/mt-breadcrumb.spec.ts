@@ -45,7 +45,8 @@ function fakeLayout(navWidth = WIDTHS["mt-breadcrumb"]) {
     this: HTMLElement,
   ) {
     const match = Object.keys(WIDTHS).find((className) => this.classList.contains(className));
-    const width = match === "mt-breadcrumb" ? navWidth : match ? WIDTHS[match] : 0;
+    const measuredWidth = match ? WIDTHS[match] : 0;
+    const width = match === "mt-breadcrumb" ? navWidth : measuredWidth;
 
     return { width, height: 0, top: 0, left: 0, right: width, bottom: 0, x: 0, y: 0 } as DOMRect;
   });
@@ -123,7 +124,10 @@ describe("mt-breadcrumb", () => {
 
     // ASSERT
     expect(screen.queryByRole("link", { name: "Shoes" })).not.toBeInTheDocument();
-    expect(screen.getByText("Shoes")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("Shoes").closest(".mt-breadcrumb__label")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 
   it("renders a crumb without a destination as plain text", () => {
@@ -134,8 +138,28 @@ describe("mt-breadcrumb", () => {
 
     // ASSERT
     expect(screen.queryByRole("link", { name: "Catalog" })).not.toBeInTheDocument();
-    expect(screen.getByText("Catalog")).not.toHaveAttribute("aria-current");
-    expect(screen.getByText("Shoes")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("Catalog").closest(".mt-breadcrumb__label")).not.toHaveAttribute(
+      "aria-current",
+    );
+    expect(screen.getByText("Shoes").closest(".mt-breadcrumb__label")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("renders the icon of an item in the regular variant in front of its label", () => {
+    // ARRANGE
+    renderBreadcrumb({
+      items: [
+        { label: "Products", to: "#products", as: "a", icon: "solid-products" },
+        { label: "Shoes" },
+      ],
+    });
+
+    // ASSERT
+    const icon = screen.getByRole("link", { name: "Products" }).firstElementChild;
+    expect(icon).toHaveAttribute("data-testid", "mt-icon__regular-products");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 
   it("emits the clicked item", async () => {
@@ -351,11 +375,61 @@ describe("mt-breadcrumb", () => {
     });
   });
 
+  it("hides the current page and the separator before it only visually when hideCurrent is set", () => {
+    // ARRANGE
+    renderBreadcrumb({ hideCurrent: true });
+
+    // ASSERT
+    expect(screen.getByRole("navigation")).toHaveClass("mt-breadcrumb--hide-current");
+    expect(screen.getByText("Shoes").closest(".mt-breadcrumb__crumb")).toHaveClass(
+      "mt-breadcrumb__crumb--current",
+    );
+    expect(document.querySelectorAll(".mt-breadcrumb__separator--current")).toHaveLength(1);
+    expect(screen.getByText("Shoes").closest(".mt-breadcrumb__label")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByText("Shoes").closest("[aria-hidden]")).toBeNull();
+  });
+
+  it("shows the current page by default", () => {
+    // ARRANGE
+    renderBreadcrumb();
+
+    // ASSERT
+    expect(screen.getByRole("navigation")).not.toHaveClass("mt-breadcrumb--hide-current");
+  });
+
   it("switches to wrapping when overflow is set to wrap", () => {
     // ARRANGE
     renderBreadcrumb({ overflow: "wrap" });
 
     // ASSERT
     expect(screen.getByRole("navigation")).toHaveClass("mt-breadcrumb--overflow-wrap");
+  });
+
+  it("applies a new trail without fading the current page", async () => {
+    // ARRANGE
+    const { rerender } = renderBreadcrumb({ items: items.slice(0, 2), hideCurrent: true });
+
+    // ACT
+    await nextFrame();
+    await nextFrame();
+
+    // ASSERT
+    expect(screen.getByRole("navigation")).toHaveClass("mt-breadcrumb--settled");
+
+    // ACT
+    await rerender({ items });
+
+    // ASSERT
+    expect(screen.getByRole("navigation")).not.toHaveClass("mt-breadcrumb--settled");
+
+    // ACT
+    await nextFrame();
+    await nextFrame();
+
+    // ASSERT
+    expect(screen.getByRole("navigation")).toHaveClass("mt-breadcrumb--settled");
   });
 });

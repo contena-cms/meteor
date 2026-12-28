@@ -49,7 +49,7 @@
     @bulk-edit="handleBulkEdit"
     @item-delete="handleItemDelete"
   >
-    <template v-for="(_, name) in $slots" #[name]="scope">
+    <template v-for="(_, name) in slots" #[name]="scope">
       <slot :name v-bind="scope ?? {}" />
     </template>
   </mt-data-table>
@@ -89,6 +89,7 @@
  * The fallback uses the meteor-admin-sdk's find method to fetch the data. But the developer
  * can also provide a custom repository to use their own data fetching logic.
  */
+import type { EntityName } from "@contena-cms/meteor-admin-sdk";
 import type Repository from "@contena-cms/meteor-admin-sdk/es/data/repository";
 import Criteria from "@contena-cms/meteor-admin-sdk/es/data/Criteria";
 import { useRepository } from "@contena-cms/meteor-admin-sdk/es/data/composables/useRepository";
@@ -97,7 +98,7 @@ import MtDataTable, {
   type ColumnChanges,
   type ColumnDefinition,
 } from "../mt-data-table/mt-data-table.vue";
-import { onMounted, ref, watch, type Ref } from "vue";
+import { onMounted, ref, useSlots, watch, type Ref, type Slots } from "vue";
 import { computedAsync } from "@vueuse/core";
 import type { MtPopoverItemType } from "@/components/mt-popover-item/mt-popover-item.vue";
 import type { Filter } from "@/components/mt-data-table/mt-data-table.interfaces";
@@ -107,10 +108,13 @@ import MtModalRoot from "@/components/mt-modal/sub-components/mt-modal-root.vue"
 import MtModal from "@/components/mt-modal/mt-modal.vue";
 import MtButton from "@/components/mt-button/mt-button.vue";
 import MtLoader from "@/components/mt-loader/mt-loader.vue";
+import { logError } from "@/utils/log";
+
+const slots: Slots = useSlots();
 
 const props = defineProps<{
   // Props needed for the data handling
-  entity: keyof EntitySchema.Entities;
+  entity: EntityName;
 
   // Optional props for the data handling
   repository?: typeof Repository;
@@ -243,10 +247,7 @@ const generatedFilters: Ref<Filter[]> = computedAsync(async () => {
     }
 
     // Get the repository for the filter id
-    const repository = await getRepository(
-      filter.id as keyof EntitySchema.Entities,
-      props.repository as undefined,
-    );
+    const repository = await getRepository(filter.id as EntityName, props.repository as undefined);
 
     // Fetch the available options for the filter
     const optionCriteria = new Criteria(1, 500);
@@ -321,7 +322,7 @@ const fetchData = async () => {
       numberOfResults.value = data.total ?? 0;
     }
   } catch (error) {
-    console.error(error);
+    logError("mt-entity-data-table", "Could not load the entities.", error);
   } finally {
     isLoading.value = false;
   }
@@ -465,7 +466,7 @@ const handleItemDeleteConfirm = async () => {
       await repository.value.delete(itemToDelete.value);
     }
   } catch (error) {
-    console.error(error);
+    logError("mt-entity-data-table", "Could not delete the entity.", error);
   } finally {
     isDeleteModalOpen.value = false;
     isDeletingEntity.value = false;

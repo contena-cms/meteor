@@ -213,6 +213,7 @@ export default defineComponent({
   display: flex;
   gap: var(--scale-size-2);
   width: max-content;
+  min-height: var(--mt-control-height);
   background-color: var(--color-interaction-secondary-default);
   border: 1px solid var(--color-border-primary-default);
   border-radius: var(--border-radius-button);
@@ -248,10 +249,10 @@ export default defineComponent({
   cursor: pointer;
   border: none;
   border-radius: var(--border-radius-button);
-  padding: var(--scale-size-6) var(--scale-size-12);
+  padding: var(--scale-size-2) var(--mt-control-padding);
   font-family: var(--font-family-body);
-  font-size: var(--font-size-2xs);
-  line-height: var(--font-line-height-2xs);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary-default);
   transition:
@@ -276,6 +277,10 @@ export default defineComponent({
 
   & .mt-field--checkbox {
     margin-bottom: 0;
+  }
+
+  & .mt-field--checkbox__container .mt-field--checkbox.mt-field--checkbox--has-label {
+    min-height: 0;
   }
 
   & .mt-field__checkbox {

@@ -2,6 +2,18 @@ import { render, screen } from "@testing-library/vue";
 import MtIcon from "./mt-icon.vue";
 
 describe("mt-icon", () => {
+  it("reserves the intrinsic size while loading and updates it when the icon changes", async () => {
+    const { rerender } = render(MtIcon, { props: { name: "3d" } });
+    const icon = screen.getByTestId("mt-icon__regular-3d");
+
+    expect(icon.style.getPropertyValue("--mt-icon-width")).toBe("20px");
+    expect(icon.style.getPropertyValue("--mt-icon-height")).toBe("22px");
+
+    await rerender({ name: "solid-contena" });
+    expect(icon.style.getPropertyValue("--mt-icon-width")).toBe("24px");
+    expect(icon.style.getPropertyValue("--mt-icon-height")).toBe("24px");
+  });
+
   it("shows a regular icon", () => {
     // ARRANGE
     render(MtIcon, {

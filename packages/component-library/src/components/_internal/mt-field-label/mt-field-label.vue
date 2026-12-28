@@ -59,6 +59,8 @@ const classes = computed(() => [
 <style scoped>
 .mt-field-label {
   display: flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
   column-gap: var(--scale-size-4);
   align-items: center;
   color: var(--color-text-primary-default);
@@ -70,7 +72,7 @@ const classes = computed(() => [
 
 .mt-field-label--is-required::after {
   content: "*";
-  color: var(--color-text-brand-default);
+  color: var(--color-text-critical-default);
 }
 
 .mt-field-label--has-linked-inheritance {

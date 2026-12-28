@@ -413,3 +413,25 @@ test('throws error when aliased token cannot be resolved during toString()', () 
     'Failed to create TailwindThemedDeliverable; Could not resolve value of aliased token:',
   );
 });
+
+test('preserves the fallback families in a Chinese font stack', () => {
+  const stack = 'Inter, "PingFang SC", sans-serif';
+  const dictionary = new Dictionary({
+    font: {
+      family: {
+        body: {
+          $value: stack,
+          $type: 'string',
+          $description: '',
+        },
+      },
+    },
+  });
+
+  const result = TailwindThemedDeliverable.fromDictionaries(
+    dictionary,
+    dictionary,
+  ).toString();
+
+  expect(result).toContain(`--font-family-body: ${stack};`);
+});

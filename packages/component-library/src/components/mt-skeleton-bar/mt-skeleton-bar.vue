@@ -6,14 +6,14 @@
 
 <style scoped>
 .mt-skeleton-bar {
-  height: var(--scale-size-32);
+  height: var(--mt-control-height);
   width: 100%;
   background-color: var(--color-background-tertiary-default);
   overflow: hidden;
   border-radius: var(--border-radius-xs);
 
   &:not(:last-child) {
-    margin-bottom: var(--scale-size-32);
+    margin-bottom: var(--mt-field-gap);
   }
 }
 

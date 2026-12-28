@@ -306,3 +306,22 @@ test('resolves an aliased token from the same dictionary', () => {
   "
 `);
 });
+
+test('preserves the fallback families in a Chinese font stack', () => {
+  const stack = 'Inter, "PingFang SC", sans-serif';
+  const dictionary = new Dictionary({
+    font: {
+      family: {
+        body: {
+          $value: stack,
+          $type: 'string',
+          $description: '',
+        },
+      },
+    },
+  });
+
+  const result = CSSDeliverable.fromDictionary(dictionary).toString();
+
+  expect(result).toContain(`--font-family-body: ${stack};`);
+});

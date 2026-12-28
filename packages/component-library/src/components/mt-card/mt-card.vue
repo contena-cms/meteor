@@ -51,7 +51,7 @@
         </button>
       </div>
 
-      <div class="mt-card__titles-right-slot">
+      <div v-if="hasSlotContent($slots.headerRight)" class="mt-card__titles-right-slot">
         <!-- @slot Slot for adding additional things on the right side of the card header -->
         <slot name="headerRight" />
       </div>
@@ -101,6 +101,7 @@ import MtLoader from "../mt-loader/mt-loader.vue";
 import MtIcon from "../mt-icon/mt-icon.vue";
 import MtText from "../mt-text/mt-text.vue";
 import { useFutureFlags } from "@/composables/useFutureFlags";
+import { hasSlotContent } from "@/utils/slot";
 import { useI18n } from "vue-i18n";
 
 const props = withDefaults(
@@ -178,7 +179,7 @@ const cardClasses = computed(() => ({
 
 .mt-card {
   max-width: 60rem;
-  margin: 0 auto var(--scale-size-40);
+  margin: 0 auto var(--mt-panel-padding);
   position: relative;
   background: var(--color-elevation-surface-raised);
   border: 1px solid var(--color-border-secondary-default);
@@ -195,7 +196,7 @@ const cardClasses = computed(() => ({
 }
 
 .mt-card__content {
-  --mt-card-content-padding: var(--scale-size-24);
+  --mt-card-content-padding: var(--mt-panel-padding);
   --mt-inset-block-start: var(--mt-card-content-padding);
   --mt-inset-block-end: var(--mt-card-content-padding);
   --mt-inset-inline-start: var(--mt-card-content-padding);
@@ -314,21 +315,27 @@ const cardClasses = computed(() => ({
 .mt-card__header {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
+  align-items: center;
+  min-height: var(--mt-header-height);
   gap: var(--scale-size-12);
-  padding: var(--scale-size-24);
+  padding: var(--scale-size-8) var(--mt-panel-padding);
   border-bottom: 1px solid var(--color-border-secondary-default);
 }
 
-.mt-card__title {
+.mt-card .mt-card__title {
   margin: 0;
+  font-size: var(--font-size-s);
+  line-height: var(--font-line-height-s);
+  overflow-wrap: anywhere;
 }
 
 .mt-card__toolbar {
   display: flex;
   flex-basis: auto;
+  align-items: center;
   gap: var(--scale-size-8);
-  padding: var(--scale-size-20) var(--scale-size-24) var(--scale-size-16) var(--scale-size-24);
+  padding: var(--scale-size-8) var(--mt-panel-padding);
+  flex-wrap: wrap;
 
   &:empty {
     display: none;
@@ -370,8 +377,16 @@ const cardClasses = computed(() => ({
   margin-left: auto;
 }
 
+.mt-card__context-menu {
+  margin-left: auto;
+}
+
+.mt-card__titles-right-slot + .mt-card__context-menu {
+  margin-left: 0;
+}
+
 .mt-card__footer {
-  --mt-card-footer-padding: 1.5rem;
+  --mt-card-footer-padding: var(--mt-panel-padding);
 
   --mt-inset-block-start: var(--mt-card-footer-padding);
   --mt-inset-block-end: var(--mt-card-footer-padding);

@@ -324,8 +324,8 @@ export default defineComponent({
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--scale-size-6) var(--scale-size-8);
-  padding-block: var(--scale-size-6);
+  gap: var(--scale-size-4);
+  padding-block: var(--scale-size-2);
   list-style: none;
   width: calc(100% - 30px);
 
@@ -337,17 +337,17 @@ export default defineComponent({
   }
 
   .mt-select-selection-list__item-holder {
-    max-width: 220px;
+    max-width: min(100%, 220px);
   }
 
   .mt-select-selection-list__input-wrapper {
     flex: 1 1 auto;
-    min-width: 120px;
+    min-width: min(100%, 8ch);
   }
 
   .mt-select-selection-list__input {
-    min-height: var(--scale-size-32);
-    padding: var(--scale-size-4) var(--scale-size-16) var(--scale-size-4) var(--scale-size-8);
+    min-height: var(--scale-size-24);
+    padding: 0 var(--scale-size-2);
 
     &::placeholder {
       color: var(--color-text-secondary-default);
@@ -357,13 +357,13 @@ export default defineComponent({
 
   .mt-select-selection-list__input-wrapper--small .mt-select-selection-list__input {
     min-height: var(--scale-size-20);
-    padding: var(--scale-size-2) var(--scale-size-16) var(--scale-size-2) var(--scale-size-8);
+    padding: 0 var(--scale-size-2);
   }
 }
 
 .mt-select-selection-list--small {
   gap: var(--scale-size-4) var(--scale-size-6);
-  padding-block: var(--scale-size-4);
+  padding-block: var(--scale-size-2);
 
   .mt-select-selection-list__load-more .mt-select-selection-list__load-more-button {
     min-height: var(--scale-size-20);

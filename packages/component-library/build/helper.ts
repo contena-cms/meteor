@@ -59,6 +59,53 @@ function toRelativeImportPath(fromFileName: string, toFileName: string): string 
   return relativePath;
 }
 
+// Keep nested declarations for relative imports and provide the same flat entry points as JS.
+export function writeComponentDeclarations(
+  components: Record<string, string>,
+  directories: string[],
+) {
+  const sourceRoot = path.resolve(__dirname, "../src");
+
+  for (const [name, file] of Object.entries(components)) {
+    // The story-only example is not part of the declaration program.
+    if (!name.startsWith("Mt")) {
+      continue;
+    }
+
+    const sourcePath = path.relative(sourceRoot, file).split(path.sep).join("/");
+    const modulePath = "./" + sourcePath.replace(/\.vue$/, "");
+    const declaration = `export { default } from "${modulePath}";\nexport * from "${modulePath}";\n`;
+
+    for (const directory of directories) {
+      const output = path.resolve(__dirname, "..", directory);
+      if (!fs.existsSync(path.join(output, modulePath + ".d.ts"))) {
+        throw new Error(`Missing component declaration for ${name} in ${directory}`);
+      }
+
+      fs.writeFileSync(path.join(output, name + ".d.ts"), declaration);
+    }
+  }
+}
+
+// Read the generated icon-kit rules once. Only MtIcon needs the intrinsic sizes.
+export function readIconDimensions() {
+  const file = requireFromHelper.resolve("@contena-cms/meteor-icon-kit/icons/meteor-icon-kit.css");
+  const css = fs.readFileSync(file, "utf8");
+  const rule = /#meteor-icon-kit__([\w-]+)\s*\{\s*width: ([\d.]+px);\s*height: ([\d.]+px);\s*\}/g;
+  const dimensions: Record<string, [string, string]> = {};
+
+  for (const [, name, width, height] of css.matchAll(rule)) {
+    dimensions[name] = [width, height];
+  }
+
+  const count = Object.keys(dimensions).length;
+  if (!count || count !== css.split("#meteor-icon-kit__").length - 1) {
+    throw new Error("Could not read all icon dimensions from meteor-icon-kit.css");
+  }
+
+  return dimensions;
+}
+
 function getInterUiPackageDirectory(): string {
   return path.dirname(requireFromHelper.resolve("inter-ui/package.json"));
 }
@@ -139,7 +186,7 @@ export function libInjectCss(): Plugin {
       return command === "build" && !!config.build?.lib;
     },
     enforce: "post",
-    generateBundle(_options, bundle) {
+    generateBundle(options, bundle) {
       for (const key in bundle) {
         const chunk = bundle[key];
 
@@ -173,10 +220,19 @@ export function libInjectCss(): Plugin {
           // 3. Inject the import if a matching CSS file was found
           if (cssFileName) {
             const relativePath = toRelativeImportPath(jsFileName, cssFileName);
-            const importStatement = `import '${relativePath}';`;
+            const importStatement =
+              options.format === "cjs"
+                ? `require('${relativePath}');`
+                : `import '${relativePath}';`;
 
             if (!chunk.code.includes(importStatement)) {
-              chunk.code = `${importStatement}\n${chunk.code}`;
+              // Keep CommonJS strict mode at the start of the file.
+              const prologue = '"use strict";';
+              if (chunk.code.startsWith(prologue)) {
+                chunk.code = `${prologue}\n${importStatement}${chunk.code.slice(prologue.length)}`;
+              } else {
+                chunk.code = `${importStatement}\n${chunk.code}`;
+              }
             }
           }
         }

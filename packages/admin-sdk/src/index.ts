@@ -95,3 +95,6 @@ declare global {
     }
   }
 }
+
+/** Entity names registered by the host or by an extension through declaration merging. */
+export type EntityName = keyof EntitySchema.Entities;

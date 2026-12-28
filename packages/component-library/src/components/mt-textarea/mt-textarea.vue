@@ -1,5 +1,8 @@
 <template>
-  <div class="mt-textarea">
+  <div
+    class="mt-textarea"
+    :class="{ 'mt-textarea--future-remove-default-margin': futureFlags.removeDefaultMargin }"
+  >
     <mt-field-label
       v-if="!!label"
       :for="id"
@@ -8,7 +11,7 @@
       :inheritance="!isInheritanceField ? 'none' : isInherited ? 'linked' : 'unlinked'"
       :style="{
         gridArea: 'label',
-        marginBottom: 'var(--scale-size-2)',
+        marginBottom: 'var(--mt-label-gap)',
       }"
       @update:inheritance="
         if (isInherited) {
@@ -67,11 +70,13 @@
 
 <script setup lang="ts">
 import { useSlots, useId } from "vue";
+import { useFutureFlags } from "@/composables/useFutureFlags";
 import MtFieldLabel from "../_internal/mt-field-label/mt-field-label.vue";
 import MtFieldError from "../_internal/mt-field-error/mt-field-error.vue";
 import MtHelpText from "../mt-help-text/mt-help-text.vue";
 import MtFieldHint from "../_internal/mt-field-hint/mt-field-hint.vue";
 
+const futureFlags = useFutureFlags();
 const model = defineModel({
   type: String,
 });
@@ -80,10 +85,10 @@ const id = useId();
 
 defineEmits<{
   change: [typeof model.value];
-  "inheritance-remove": void;
-  "inheritance-restore": void;
-  focus: void;
-  blur: void;
+  "inheritance-remove": [];
+  "inheritance-restore": [];
+  focus: [];
+  blur: [];
 }>();
 
 const props = defineProps<{
@@ -117,8 +122,12 @@ const showFieldHint = () =>
     "textarea textarea"
     "error error"
     "hint max-length";
-  grid-template-columns: auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   justify-content: space-between;
+}
+
+.mt-textarea:not(:last-child, .mt-textarea--future-remove-default-margin) {
+  margin-bottom: var(--mt-field-gap);
 }
 
 .mt-textarea__textarea {
@@ -129,10 +138,10 @@ const showFieldHint = () =>
   font-family: var(--font-family-body);
   font-size: var(--font-size-xs);
   color: var(--color-text-primary-default);
-  min-height: 125px;
+  min-height: var(--scale-size-80);
   max-height: 300px;
   border-radius: var(--border-radius-xs);
-  padding: var(--scale-size-12) var(--scale-size-16);
+  padding: var(--scale-size-6) var(--mt-control-padding);
   grid-area: textarea;
   background-color: var(--color-background-primary-default);
   outline: none;

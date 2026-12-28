@@ -311,7 +311,9 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   color: var(--color-text-primary-default);
-  padding: var(--scale-size-8) 0;
+  justify-content: center;
+  min-height: var(--mt-control-height);
+  padding: var(--scale-size-4) 0;
 
   &.mt-popover-item--clickable {
     cursor: pointer;

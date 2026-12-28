@@ -137,7 +137,7 @@ provide("radioGroupContext", {
   grid-template-columns: 1fr auto;
   align-content: start;
   width: 100%;
-  margin-bottom: var(--scale-size-32);
+  margin-bottom: var(--mt-field-gap);
 }
 
 .mt-radio-group-root--future-remove-default-margin {
@@ -146,7 +146,7 @@ provide("radioGroupContext", {
 
 .mt-radio-group-root__label {
   line-height: var(--font-line-height-xs) !important;
-  margin-bottom: var(--scale-size-2);
+  margin-bottom: var(--mt-label-gap);
   font-size: var(--font-size-xs);
 }
 

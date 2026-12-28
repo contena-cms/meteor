@@ -1,12 +1,42 @@
+:root {
+  --mt-control-height: var(--scale-size-36);
+  --mt-control-height-small: var(--scale-size-32);
+  --mt-control-height-compact: var(--mt-control-height-small);
+  --mt-control-height-large: var(--scale-size-40);
+  --mt-control-padding: var(--scale-size-10);
+  --mt-field-gap: var(--scale-size-16);
+  --mt-label-gap: var(--scale-size-4);
+  --mt-panel-padding: var(--scale-size-16);
+  --mt-row-height: var(--scale-size-40);
+  --mt-header-height: var(--scale-size-48);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --mt-control-height: calc(var(--scale-size-40) + var(--scale-size-4));
+    --mt-control-height-small: var(--scale-size-40);
+    --mt-control-height-compact: var(--mt-control-height);
+    --mt-control-height-large: var(--scale-size-48);
+    --mt-row-height: calc(var(--scale-size-48) + var(--scale-size-4));
+    --mt-header-height: var(--scale-size-56);
+  }
+}
+
+/* Keep controls in filter bars and editable rows aligned, including slotted controls. */
+.mt-compact-controls,
+.mt-card__toolbar,
+.mt-data-table {
+  --mt-control-height: var(--mt-control-height-compact);
+  --mt-control-height-small: var(--mt-control-height-compact);
+}
+
 body {
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: var(--font-family-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: var(--font-size-xs);
-  line-height: 1.5;
-  /* @deprecated hardcoded background — to be revisited in the next major */
-  background: #f9fafb;
+  line-height: var(--font-line-height-xs);
+  background: var(--color-elevation-surface-sunken);
   color: var(--color-text-primary-default);
 }
 

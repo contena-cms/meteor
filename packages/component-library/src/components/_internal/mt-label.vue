@@ -85,8 +85,8 @@ const labelClasses = computed(() => {
   align-items: center;
   position: relative;
   max-width: 100%;
-  padding: 0 var(--scale-size-12);
-  height: var(--scale-size-32);
+  padding: 0 var(--scale-size-8);
+  height: var(--scale-size-24);
   border: 1px solid var(--color-border-primary-default);
   background: var(--color-background-secondary-default);
   line-height: var(--font-line-height-xs);

@@ -14,7 +14,7 @@
     @item-add="onItemAdd"
   >
     <!-- Pass through all slots -->
-    <template v-for="(_, name) in $slots" #[name]="scope">
+    <template v-for="(_, name) in slots" #[name]="scope">
       <slot :name="name" v-bind="scope ?? {}"></slot>
     </template>
   </mt-select>
@@ -34,15 +34,19 @@
  * The fallback uses the meteor-admin-sdk's find method to fetch the data. But the developer
  * can also provide a custom repository to use their own data fetching logic.
  */
-import { ref, onMounted } from "vue";
-import type { PropType } from "vue";
+import { ref, onMounted, useSlots } from "vue";
+import type { PropType, Slots } from "vue";
 import MtSelect from "@/components/mt-select/mt-select.vue";
+import { logError } from "@/utils/log";
+import type { EntityName } from "@contena-cms/meteor-admin-sdk";
 import type Repository from "@contena-cms/meteor-admin-sdk/es/data/repository";
 import Criteria from "@contena-cms/meteor-admin-sdk/es/data/Criteria";
 import { useRepository } from "@contena-cms/meteor-admin-sdk/es/data/composables/useRepository";
 
+const slots: Slots = useSlots();
+
 export interface Props {
-  entity: keyof EntitySchema.Entities;
+  entity: EntityName;
   repository?: typeof Repository;
   modelValue?: any;
   labelProperty?: string | string[];
@@ -98,7 +102,7 @@ const getPage = async (page: number, term?: string) => {
       return [...result];
     }
   } catch (e) {
-    console.error(`Could not fetch data for entity ${props.entity}`, e);
+    logError("mt-entity-select", `Could not load the entities of "${props.entity}".`, e);
   }
   return [];
 };
@@ -145,7 +149,7 @@ const fetchSelectedEntities = async () => {
     const result = await repo.value.search(criteria);
     return result ? [...result] : [];
   } catch (e) {
-    console.error("Could not fetch selected entities", e);
+    logError("mt-entity-select", "Could not load the selected entities.", e);
     return [];
   }
 };
