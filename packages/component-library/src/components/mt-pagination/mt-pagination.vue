@@ -149,8 +149,9 @@ const lastVisibleItemNumber = computed(() => {
 <style scoped>
 .mt-pagination {
   display: flex;
-  align-items: baseline;
-  gap: var(--scale-size-12);
+  align-items: center;
+  gap: var(--scale-size-8);
+  flex-wrap: wrap;
 
   & :last-child {
     border-top-right-radius: var(--border-radius-xs);
@@ -179,8 +180,8 @@ const lastVisibleItemNumber = computed(() => {
 .mt-pagination__button {
   border-right: 1px solid var(--color-border-primary-default);
   color: var(--color-icon-primary-default);
-  height: var(--scale-size-32);
-  width: var(--scale-size-40);
+  height: calc(var(--mt-control-height-compact) - 2px);
+  width: var(--mt-control-height-compact);
   display: grid;
   place-items: center;
   transition-property: background-color, color, border-color;

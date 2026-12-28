@@ -2,6 +2,8 @@ import { within, userEvent } from "@storybook/test";
 import { expect } from "@storybook/test";
 
 import MtTextField from "./mt-text-field.vue";
+import MtButton from "../mt-button/mt-button.vue";
+import MtSelect from "../mt-select/mt-select.vue";
 import meta, { type MtTextFieldMeta, type MtTextFieldStory } from "./mt-text-field.stories";
 import {
   expectHintIconAlignedWithFirstLine,
@@ -13,6 +15,54 @@ export default {
   title: "Components/Text Field/Interaction tests",
   tags: ["!autodocs"],
 } as MtTextFieldMeta;
+
+export const TestControlHeight: MtTextFieldStory = {
+  name: "Align default fields and buttons with Chinese labels",
+  render: () => ({
+    components: { MtTextField, MtSelect, MtButton },
+    template: `
+      <div>
+        <mt-text-field label="客户名称" />
+        <mt-select
+          label="归属机构"
+          :options="[{ label: '上海分公司', value: 'sh' }]"
+          model-value="sh"
+        />
+        <mt-button>保存</mt-button>
+        <div class="mt-compact-controls">
+          <mt-text-field label="筛选客户" size="small" />
+          <mt-button>查询</mt-button>
+        </div>
+        <mt-button size="small">取消</mt-button>
+      </div>
+    `,
+  }),
+  play: ({ canvasElement }) => {
+    const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const controlHeight = rootSize * (touch ? 2.75 : 2.25);
+    const compactHeight = rootSize * (touch ? 2.75 : 2);
+    const smallHeight = rootSize * (touch ? 2.5 : 2);
+    const canvas = within(canvasElement);
+    const fields = canvasElement.querySelectorAll(".mt-block-field__block");
+
+    expect(fields).toHaveLength(3);
+    const [customer, branch, filter] = fields;
+    const customerField = canvasElement.querySelector(".mt-text-field") as HTMLElement;
+    const fieldGap = parseFloat(getComputedStyle(customerField).marginBottom);
+    expect(fieldGap).toBeCloseTo(rootSize, 1);
+    expect(customer.getBoundingClientRect().height).toBeCloseTo(controlHeight, 1);
+    expect(branch.getBoundingClientRect().height).toBeCloseTo(controlHeight, 1);
+    expect(filter.getBoundingClientRect().height).toBeCloseTo(compactHeight, 1);
+
+    const saveButton = canvas.getByRole("button", { name: "保存" });
+    const searchButton = canvas.getByRole("button", { name: "查询" });
+    const cancelButton = canvas.getByRole("button", { name: "取消" });
+    expect(saveButton.getBoundingClientRect().height).toBeCloseTo(controlHeight, 1);
+    expect(searchButton.getBoundingClientRect().height).toBeCloseTo(compactHeight, 1);
+    expect(cancelButton.getBoundingClientRect().height).toBeCloseTo(smallHeight, 1);
+  },
+};
 
 export const TestInputValue: MtTextFieldStory = {
   name: "Should keep input value",

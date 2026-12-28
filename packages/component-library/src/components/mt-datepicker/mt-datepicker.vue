@@ -3,6 +3,7 @@
     class="mt-datepicker__wrapper wrapper"
     :class="{
       'mt-datepicker__wrapper--small': size === 'small',
+      'mt-datepicker__wrapper--future-remove-default-margin': futureFlags.removeDefaultMargin,
       'has-error': error,
     }"
   >
@@ -118,6 +119,9 @@ import { useId } from "vue";
 import { enUS } from "date-fns/locale/en-US";
 import type { Locale } from "date-fns";
 import { importDateFnsLocaleModule } from "./date-fns-locale";
+import { useFutureFlags } from "@/composables/useFutureFlags";
+
+const futureFlags = useFutureFlags();
 
 // @deprecated tag:v5 remove the `wrapper` class of the root element. Keep `mt-datepicker__wrapper`,
 // which the styles build on.
@@ -602,9 +606,13 @@ onMounted(() => {
   align-content: start;
 }
 
+.mt-datepicker__wrapper:not(:last-child, .mt-datepicker__wrapper--future-remove-default-margin) {
+  margin-bottom: var(--mt-field-gap);
+}
+
 .mt-datepicker__label {
   line-height: var(--font-line-height-xs) !important;
-  margin-bottom: var(--scale-size-2);
+  margin-bottom: var(--mt-label-gap);
   font-size: var(--font-size-xs);
 }
 
@@ -619,9 +627,9 @@ onMounted(() => {
 }
 
 .dp__input {
-  min-height: var(--scale-size-48);
+  min-height: var(--mt-control-height);
   height: 1px;
-  padding-left: var(--scale-size-16) !important;
+  padding-left: var(--mt-control-padding) !important;
   border-radius: var(--border-radius-xs);
   font: inherit;
   color: var(--color-text-secondary-default);
@@ -635,18 +643,20 @@ onMounted(() => {
 }
 
 .mt-datepicker__wrapper--small .dp__input {
-  min-height: var(--scale-size-32);
+  min-height: var(--mt-control-height-small);
 }
 
 .dp__input_icon {
   position: absolute;
-  width: var(--scale-size-48);
+  width: var(--mt-control-height);
   height: 96%;
   left: auto;
   right: 1px;
   text-align: center;
   border-radius: 0 3px 3px 0;
-  padding: var(--scale-size-12);
+  display: grid;
+  place-items: center;
+  padding: 0;
   border-left: 1px solid var(--color-border-primary-default);
   background: var(--color-background-tertiary-default);
 }
@@ -857,13 +867,13 @@ onMounted(() => {
 }
 
 .dp--clear-btn {
-  padding-right: var(--scale-size-56);
+  padding-right: var(--mt-control-height);
 }
 
 .mt-datepicker__clear-button {
   display: grid;
   place-items: center;
-  height: var(--scale-size-32);
+  height: calc(var(--mt-control-height) - var(--scale-size-8));
   aspect-ratio: 1/1;
   border-radius: var(--border-radius-button);
   outline-color: var(--color-border-brand-default);

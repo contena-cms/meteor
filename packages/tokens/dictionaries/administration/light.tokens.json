@@ -575,12 +575,12 @@
   "font": {
     "family": {
       "headings": {
-        "$value": "Inter",
+        "$value": "Inter, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", system-ui, sans-serif",
         "$type": "string",
         "$description": "Use for headings."
       },
       "body": {
-        "$value": "Inter",
+        "$value": "Inter, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", system-ui, sans-serif",
         "$type": "string",
         "$description": "Use for body text."
       }
@@ -656,12 +656,12 @@
         "$description": "Use for the line height for text size 2xs."
       },
       "xs": {
-        "$value": "{scale.size.22}",
+        "$value": "{scale.size.20}",
         "$type": "float",
         "$description": "Use for the line height for text size xs."
       },
       "s": {
-        "$value": "{scale.size.26}",
+        "$value": "{scale.size.24}",
         "$type": "float",
         "$description": "Use for the line height for text size s."
       },
@@ -694,7 +694,7 @@
   },
   "border-radius": {
     "card": {
-      "$value": "{border-radius.m}",
+      "$value": "{border-radius.s}",
       "$type": "float",
       "$description": "Use for border radius of cards or similar."
     },

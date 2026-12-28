@@ -13,7 +13,7 @@ export default {
   args: {
     default: "Button",
     variant: "primary",
-    size: "small",
+    size: "default",
     disabled: false,
     square: false,
     block: false,
@@ -66,7 +66,7 @@ export const Default: MtButtonStory = {
     docs: {
       source: {
         language: "html",
-        code: `<mt-button variant="primary" size="small">
+        code: `<mt-button variant="primary">
   Button
 </mt-button>`,
       },

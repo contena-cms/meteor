@@ -251,11 +251,8 @@ export default defineComponent({
 <style lang="css">
 .mt-field {
   width: 100%;
-  margin-bottom: var(--scale-size-32);
-}
-
-.mt-field.has--error {
-  margin-bottom: var(--scale-size-12);
+  min-width: 0;
+  margin-bottom: var(--mt-field-gap);
 }
 
 .mt-field.is--disabled {
@@ -296,7 +293,7 @@ export default defineComponent({
 
 .mt-field .mt-block-field__block {
   display: flex;
-  min-height: var(--scale-size-48);
+  min-height: var(--mt-control-height);
   border: 1px solid var(--color-border-primary-default);
   border-radius: var(--border-radius-xs);
   overflow: hidden;
@@ -308,12 +305,12 @@ export default defineComponent({
   display: block;
   width: 100%;
   min-width: 0;
-  padding: 13px var(--scale-size-16);
+  padding: var(--scale-size-4) var(--mt-control-padding);
   border: none;
   background: var(--color-background-primary-default);
   font-size: var(--font-size-xs);
   font-family: var(--font-family-body);
-  line-height: 1;
+  line-height: var(--font-line-height-xs);
   transition:
     border-color 0.3s ease-out,
     background 0.3s ease;
@@ -389,13 +386,13 @@ export default defineComponent({
 }
 
 .mt-field.mt-field--small .mt-block-field__block {
-  min-height: var(--scale-size-32);
+  min-height: var(--mt-control-height-small);
 }
 
 .mt-field.mt-field--small input,
 .mt-field.mt-field--small textarea,
 .mt-field.mt-field--small select {
-  padding: var(--scale-size-4) var(--scale-size-16);
+  padding: var(--scale-size-2) var(--scale-size-8);
 }
 
 .mt-field .mt-field__addition {
@@ -403,11 +400,11 @@ export default defineComponent({
   flex-shrink: 0;
   justify-content: center;
   align-items: center;
-  min-width: 50px;
+  min-width: var(--mt-control-height);
   background: var(--color-background-tertiary-default);
   border-left: 1px solid var(--color-border-primary-default);
   border-right: none;
-  padding: var(--scale-size-12) 15px;
+  padding: 0 var(--scale-size-8);
   font-size: var(--font-size-xs);
   line-height: var(--font-line-height-xs);
   font-family: var(--font-family-body);
@@ -427,7 +424,7 @@ export default defineComponent({
   & > button {
     width: 100%;
     height: 100%;
-    padding: var(--scale-size-12) 15px;
+    padding: 0 var(--scale-size-8);
   }
 }
 
@@ -441,7 +438,7 @@ export default defineComponent({
 }
 
 .mt-field.mt-field--small .mt-field__addition {
-  padding: 5px var(--scale-size-16);
+  padding: 0 var(--scale-size-6);
 }
 
 .mt-field .mt-field__inheritance-icon {
@@ -462,9 +459,9 @@ export default defineComponent({
 
 .mt-field .mt-field__label {
   display: flex;
-  line-height: 16px;
+  line-height: var(--font-line-height-xs);
   font-size: var(--font-size-xs);
-  margin-bottom: var(--scale-size-8);
+  margin-bottom: var(--mt-label-gap);
   color: var(--color-text-primary-default);
   column-gap: var(--scale-size-6);
 }
@@ -475,6 +472,8 @@ export default defineComponent({
 
 .mt-field .mt-field__label label {
   flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .mt-field .mt-field__label:empty,
@@ -484,7 +483,7 @@ export default defineComponent({
 
 .mt-field .mt-field__label .is--required::after {
   content: "*";
-  color: var(--color-icon-brand-default);
+  color: var(--color-text-critical-default);
   margin-left: var(--scale-size-4);
 }
 

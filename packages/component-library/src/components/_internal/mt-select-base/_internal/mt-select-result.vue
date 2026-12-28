@@ -148,7 +148,8 @@ export default defineComponent({
 
 <style>
 .mt-select-result {
-  padding: var(--scale-size-10) var(--scale-size-12);
+  min-height: var(--mt-control-height);
+  padding: var(--scale-size-6) var(--mt-control-padding);
   cursor: pointer;
   display: flex;
   flex-direction: row;

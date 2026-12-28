@@ -56,6 +56,7 @@ import MtBaseField from "../_internal/mt-base-field/mt-base-field.vue";
 import MtFieldError from "../_internal/mt-field-error/mt-field-error.vue";
 import MtFormFieldMixin from "../../mixins/form-field.mixin";
 import { createId } from "../../utils/id";
+import { deprecate } from "@/utils/log";
 import { useFutureFlags } from "@/composables/useFutureFlags";
 
 export default defineComponent({
@@ -305,9 +306,7 @@ export default defineComponent({
 
     if (this.checked !== undefined) {
       // @deprecated - Will be removed. Use `v-model` (modelValue / update:modelValue) instead.
-      console.warn(
-        "[MtCheckbox] The `checked` prop is deprecated and will be removed. Please use v-model (modelValue/update:modelValue) instead.",
-      );
+      deprecate("mt-checkbox", "The `checked` prop", "`v-model` (modelValue / update:modelValue)");
     }
   },
 
@@ -328,7 +327,7 @@ export default defineComponent({
 <style>
 .mt-field--checkbox__container {
   & .mt-field--checkbox {
-    margin-bottom: var(--scale-size-22);
+    margin-bottom: var(--mt-field-gap);
 
     &.mt-checkbox--future-remove-default-margin {
       margin-bottom: 0;
@@ -354,7 +353,7 @@ export default defineComponent({
 
     &.mt-checkbox--future-consistent-label-line-height.mt-field--checkbox--has-label
       .mt-field__checkbox {
-      margin-top: 3px;
+      margin-top: var(--scale-size-2);
     }
 
     & .mt-field {
@@ -507,11 +506,17 @@ export default defineComponent({
       }
     }
 
+    &.mt-field--checkbox--has-label:not(.is--bordered) {
+      display: grid;
+      align-content: center;
+      min-height: var(--mt-control-height);
+    }
+
     &.is--bordered {
-      border-radius: 4px;
+      border-radius: var(--border-radius-xs);
       border: 1px solid var(--color-border-primary-default);
-      padding-inline: var(--scale-size-12);
-      min-height: var(--scale-size-48);
+      padding-inline: var(--mt-control-padding);
+      min-height: var(--mt-control-height);
       display: flex;
       align-items: center;
 

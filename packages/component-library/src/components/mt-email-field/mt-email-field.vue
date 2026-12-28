@@ -12,7 +12,7 @@
       :for="id ?? ''"
       :has-error="!!error || !!errorMessage"
       :required="required"
-      :style="{ gridArea: 'label', marginBottom: 'var(--scale-size-2)' }"
+      :style="{ gridArea: 'label', marginBottom: 'var(--mt-label-gap)' }"
       :inheritance="!isInheritanceField ? 'none' : isInherited ? 'linked' : 'unlinked'"
       @update:inheritance="
         if (isInherited) {
@@ -211,7 +211,7 @@ const { t } = useI18n({
     "error error"
     "hint hint";
   grid-template-columns: 1fr auto;
-  margin-bottom: var(--scale-size-32);
+  margin-bottom: var(--mt-field-gap);
 }
 
 .mt-email-field--future-no-default-margin {
@@ -227,7 +227,7 @@ const { t } = useI18n({
   border: 1px solid var(--color-border-primary-default);
   border-radius: var(--mt-email-field-border-radius);
   background-color: var(--color-background-primary-default);
-  min-height: var(--scale-size-48);
+  min-height: var(--mt-control-height);
   /* stylelint-disable-next-line meteor/prefer-sizing-token -- this is a trick so that the input field take 100% of its parent's height */
   height: 1px;
 
@@ -270,19 +270,24 @@ const { t } = useI18n({
   line-height: var(--font-line-height-xs);
   font-weight: var(--font-weight-regular);
   color: var(--color-text-primary-default);
-  padding-inline: var(--scale-size-16);
+  padding-inline: var(--mt-control-padding);
   height: 100%;
   width: 100%;
+  min-width: 0;
+}
+
+.mt-email-field__block:has(.mt-email-field__copy-button) .mt-email-field__input {
+  padding-inline-end: var(--mt-control-height);
 }
 
 .mt-email-field__copy-button {
   position: absolute;
   display: grid;
   place-items: center;
-  right: var(--scale-size-8);
+  right: var(--scale-size-2);
   top: 50%;
   transform: translate(0, -50%);
-  padding: var(--scale-size-8);
+  padding: var(--scale-size-4);
   border-radius: var(--border-radius-button);
   transition: background-color 0.15s ease-out;
 
@@ -304,6 +309,6 @@ const { t } = useI18n({
 }
 
 .mt-email-field__block--small {
-  min-height: var(--scale-size-32);
+  min-height: var(--mt-control-height-small);
 }
 </style>

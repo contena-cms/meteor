@@ -254,7 +254,7 @@ const ariaKeyShortcuts = computed(() => {
   font-family: var(--font-family-body);
   line-height: var(--font-line-height-xs);
   font-weight: var(--font-weight-regular);
-  min-height: var(--scale-size-32);
+  min-height: var(--mt-control-height);
   padding-inline: var(--scale-size-10);
   border-radius: var(--border-radius-s);
   cursor: pointer;

@@ -199,9 +199,9 @@ const { t } = useI18n({
   display: grid;
   place-items: center;
   border-radius: var(--border-radius-xs);
-  height: var(--scale-size-32);
-  width: var(--scale-size-32);
-  margin-right: var(--scale-size-8);
+  height: calc(var(--mt-control-height) - var(--scale-size-8));
+  width: calc(var(--mt-control-height) - var(--scale-size-8));
+  margin-right: var(--scale-size-2);
 
   &:is(:hover, :focus-visible) {
     background-color: var(--color-interaction-secondary-hover);

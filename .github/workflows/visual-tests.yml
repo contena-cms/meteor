@@ -9,7 +9,7 @@ on:
 
 jobs:
   storybook-tests:
-    name: Storybook Tests
+    name: Visual tests
     timeout-minutes: 60
     runs-on: ubuntu-latest
     permissions:
@@ -40,7 +40,7 @@ jobs:
       - name: Build storybook
         run: pnpm --filter @contena-cms/meteor-component-library run build:storybook --test
 
-      - name: Run Tests
+      - name: Run tests
         if: ${{ github.event_name != 'workflow_dispatch' }}
         run: |
           npx concurrently --kill-others --success first --names "SB,TEST"  --hide "SB" --prefix-colors "magenta,blue" \

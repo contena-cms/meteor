@@ -855,7 +855,7 @@ defineExpose({
   inset: 0;
   z-index: 2000;
   background: var(--color-background-primary-default);
-  padding: var(--scale-size-24);
+  padding: var(--mt-panel-padding);
 }
 
 .mt-text-editor.is--fullscreen .mt-text-editor__box {
@@ -896,7 +896,7 @@ label {
 
 .mt-text-editor__content,
 .mt-text-editor__code-editor {
-  height: 260px;
+  height: var(--scale-size-192);
   overflow: auto;
 }
 
@@ -1216,7 +1216,7 @@ label {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--scale-size-24);
+  padding: var(--mt-panel-padding);
   text-align: center;
   z-index: 3;
 }

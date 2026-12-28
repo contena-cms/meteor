@@ -77,11 +77,13 @@ defineEmits<{
 }
 
 .mt-search--size-default {
-  padding: var(--scale-size-12) var(--scale-size-16);
+  min-height: var(--mt-control-height);
+  padding: 0 var(--mt-control-padding);
 }
 
 .mt-search--size-small {
-  padding: var(--scale-size-4) var(--scale-size-16);
+  min-height: var(--mt-control-height-small);
+  padding: 0 var(--scale-size-8);
 }
 
 .mt-search__input {
@@ -90,7 +92,7 @@ defineEmits<{
   border: none;
   background: transparent;
   font-size: var(--font-size-xs);
-  font-family: var(--font-size-body);
+  font-family: var(--font-family-body);
   line-height: var(--font-line-height-xs);
   color: var(--color-text-primary-default);
   outline: none;

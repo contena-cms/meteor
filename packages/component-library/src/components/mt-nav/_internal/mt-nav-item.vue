@@ -220,7 +220,7 @@ function setSubtreeOpen(open: boolean) {
 .mt-nav__link {
   color: var(--color-text-primary-default);
   display: flex;
-  height: var(--scale-size-36);
+  height: var(--mt-control-height);
   align-items: center;
   align-self: stretch;
   justify-content: flex-start;

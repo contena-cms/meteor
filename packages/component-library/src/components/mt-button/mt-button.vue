@@ -85,8 +85,7 @@ const props = withDefaults(
   {
     is: "button",
     variant: "secondary",
-    // TODO: Update default value to "default"
-    size: "small",
+    size: "default",
     link: undefined,
   },
 );
@@ -156,7 +155,7 @@ const isInsideTooltip = useIsInsideTooltip();
   display: grid;
   grid-auto-flow: column;
   align-items: center;
-  column-gap: var(--scale-size-8);
+  column-gap: var(--scale-size-6);
 }
 
 .mt-button__content--hidden {
@@ -365,43 +364,36 @@ const isInsideTooltip = useIsInsideTooltip();
 }
 
 .mt-button--small {
-  padding-left: 15px;
-  padding-right: 15px;
-  font-size: var(--font-size-2xs);
-  min-height: 32px;
+  padding-inline: var(--mt-control-padding);
+  font-size: var(--font-size-xs);
+  min-height: var(--mt-control-height-small);
 }
 
 .mt-button--small.mt-button--square {
-  width: var(--scale-size-32);
-  height: var(--scale-size-32);
+  width: var(--mt-control-height-small);
+  height: var(--mt-control-height-small);
 }
 
 .mt-button--default {
-  padding-inline: var(--scale-size-16);
+  padding-inline: var(--scale-size-14);
   font-size: var(--font-size-xs);
-  min-height: 2.5rem;
-}
-
-.mt-button--default.mt-button-square {
-  width: var(--scale-size-40);
-  height: var(--scale-size-40);
+  min-height: var(--mt-control-height);
 }
 
 .mt-button--large {
-  padding-left: var(--scale-size-28);
-  padding-right: var(--scale-size-28);
-  min-height: 3rem;
+  padding-inline: var(--scale-size-16);
+  min-height: var(--mt-control-height-large);
   font-size: var(--font-size-xs);
 }
 
 .mt-button--large.mt-button--square {
-  width: var(--scale-size-48);
-  height: var(--scale-size-48);
+  width: var(--mt-control-height-large);
+  height: var(--mt-control-height-large);
 }
 
 .mt-button--square {
-  width: var(--scale-size-40);
-  height: var(--scale-size-40);
+  width: var(--mt-control-height);
+  height: var(--mt-control-height);
   padding-left: 0;
   padding-right: 0;
   text-align: center;

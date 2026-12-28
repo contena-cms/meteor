@@ -101,12 +101,11 @@ defineEmits<{
 
 <style>
 .mt-switch {
-  margin-top: var(--scale-size-24);
-  margin-bottom: var(--scale-size-22);
+  margin-bottom: var(--mt-field-gap);
 }
 
-.mt-switch--not-bordered {
-  min-height: var(--scale-size-48);
+.mt-switch--not-bordered:not(.mt-switch--future-no-min-height) .mt-switch__block {
+  min-height: var(--mt-control-height);
 }
 
 .mt-switch--no-top-margin {
@@ -127,9 +126,9 @@ defineEmits<{
 }
 
 .mt-switch__block--bordered {
-  min-height: var(--scale-size-48);
+  min-height: var(--mt-control-height);
   border: 1px solid var(--color-border-primary-default);
-  padding-inline: var(--scale-size-16);
+  padding-inline: var(--mt-control-padding);
   border-radius: var(--border-radius-xs);
   background: var(--color-background-primary-default);
 }

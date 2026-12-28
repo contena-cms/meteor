@@ -392,7 +392,7 @@ export default defineComponent({
 
 .mt-tabs--small {
   max-width: 800px;
-  margin: 0 auto 15px auto;
+  margin: 0 auto var(--mt-field-gap);
 }
 
 .mt-tabs--future-remove-default-margin {
@@ -418,7 +418,8 @@ export default defineComponent({
 .mt-tabs__item {
   display: inline-block;
   border-bottom: 1px solid var(--color-border-secondary-default);
-  padding: var(--scale-size-10) var(--scale-size-16);
+  min-height: var(--mt-control-height);
+  padding: var(--scale-size-4) var(--scale-size-12);
   white-space: nowrap;
   font-family: var(--font-family-body);
   font-size: var(--font-size-xs);
@@ -494,8 +495,8 @@ export default defineComponent({
     display: flex;
     align-items: center;
     gap: var(--scale-size-4);
-    font-size: var(--font-size-s);
-    line-height: var(--font-line-height-s);
+    font-size: var(--font-size-xs);
+    line-height: var(--font-line-height-xs);
     font-family: var(--font-family-body);
   }
 }

@@ -2030,7 +2030,7 @@ export default defineComponent({
 <style>
 .mt-data-table,
 .mt-data-table__table-wrapper-table-head.is--drag-element {
-  --mt-data-table-header-size: 51px;
+  --mt-data-table-header-size: var(--mt-row-height);
   --mt-data-table-scroll-shadow-color: rgba(120, 120, 120, 0.1);
   --mt-data-table-scroll-shadow-height: calc(
     100% - var(--mt-data-table-header-size) - var(--scrollbar-height)
@@ -2093,6 +2093,9 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: var(--scale-size-8);
+}
+.mt-data-table :is(.mt-data-table__toolbar, td) {
+  --mt-field-gap: 0px;
 }
 .mt-data-table .mt-data-table__toolbar:empty {
   display: none;
@@ -2211,7 +2214,7 @@ export default defineComponent({
 .mt-data-table td,
 .mt-data-table th {
   position: relative;
-  padding: 18px var(--scale-size-16) 14px var(--scale-size-16);
+  padding: var(--scale-size-4) var(--scale-size-12);
   /* border needs to be half the size because they are getting combined with other cells */
   border: 0.5px solid var(--color-border-secondary-default);
   border-right-color: transparent;
@@ -2219,12 +2222,12 @@ export default defineComponent({
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  vertical-align: top;
+  vertical-align: middle;
 }
 .mt-data-table td.--highlighted,
 .mt-data-table th.--highlighted {
   border-right: 1px solid var(--color-border-brand-default);
-  padding-right: calc(var(--scale-size-16) - 0.5px);
+  padding-right: calc(var(--scale-size-12) - 0.5px);
 }
 .mt-data-table th {
   /* needed for resizable container outside of table header cell */
@@ -2264,6 +2267,11 @@ export default defineComponent({
   text-transform: uppercase;
   cursor: default;
   z-index: 10;
+}
+.mt-data-table tbody td {
+  height: var(--mt-row-height);
+  padding-block: var(--scale-size-2);
+  font-variant-numeric: tabular-nums;
 }
 .mt-data-table tbody td .mt-skeleton-bar {
   height: var(--scale-size-24);
@@ -2360,7 +2368,7 @@ export default defineComponent({
   height: var(--mt-data-table-header-size);
   display: flex;
   align-items: center;
-  padding: 18px var(--scale-size-16) 14px var(--scale-size-16);
+  padding: var(--scale-size-4) var(--scale-size-12);
   border: 1px solid var(--color-border-secondary-default);
   border-top: none;
   border-right: none;
@@ -2481,7 +2489,7 @@ export default defineComponent({
 .mt-data-table__footer-inset {
   display: flex;
   width: calc(100% + var(--mt-card-footer-padding) * 2);
-  padding: var(--scale-size-16) var(--mt-card-footer-padding);
+  padding: var(--scale-size-8) var(--mt-card-footer-padding);
 }
 .mt-data-table__footer-right {
   display: flex;
@@ -2491,8 +2499,8 @@ export default defineComponent({
   margin-left: auto;
 }
 .mt-data-table__footer-right .mt-button[aria-label="reload-data"] {
-  height: 34px;
-  width: 34px;
+  height: var(--mt-control-height);
+  width: var(--mt-control-height);
 }
 .mt-data-table__footer-right .mt-button #meteor-icon-kit__solid-undo-s {
   width: var(--scale-size-12);
@@ -2546,14 +2554,14 @@ export default defineComponent({
   font-family: var(--font-family-body);
   text-align: start;
   font-size: var(--font-size-xs);
-  padding: 18px var(--scale-size-16) 14px var(--scale-size-16);
+  padding: var(--scale-size-4) var(--scale-size-12);
   border: 1px solid var(--color-border-brand-default);
   border-radius: var(--border-radius-xs) var(--border-radius-xs) 0 0;
   border-top: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  vertical-align: top;
+  vertical-align: middle;
   font-weight: var(--font-weight-medium);
   line-height: var(--font-line-height-xs);
   background-color: var(--color-elevation-surface-sunken);
@@ -2651,8 +2659,8 @@ export default defineComponent({
 
 .mt-data-table__add-filter-button {
   color: var(--color-icon-primary-default);
-  height: 34px;
-  width: 34px;
+  height: var(--mt-control-height);
+  width: var(--mt-control-height);
   /* remove min-width later when we found a better solution */
   min-width: 34px;
   cursor: pointer;

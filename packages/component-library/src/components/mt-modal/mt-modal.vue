@@ -80,6 +80,7 @@ import MtIcon from "@/components/mt-icon/mt-icon.vue";
 import MtModalClose from "./sub-components/mt-modal-close.vue";
 import MtText from "@/components/mt-text/mt-text.vue";
 import { createId } from "@/utils/id";
+import { warn } from "@/utils/log";
 import * as focusTrap from "focus-trap";
 
 defineProps({
@@ -184,9 +185,7 @@ watch(
         initialFocus: () => modalRef.value ?? undefined,
         onPause: () => {
           // a new modal is being opened, pausing the current trap
-          console.warn(
-            "[MtModal] It is not recommended to stack multiple modals on top of each other.",
-          );
+          warn("mt-modal", "Avoid stacking multiple modals on top of each other.");
         },
         onUnpause: () => {
           // the current trap is being resumed (the newest modal is being closed, we are now in the foreground)
@@ -351,7 +350,7 @@ onUnmounted(() => {
 .mt-modal__subtitle {
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-md);
+  line-height: var(--font-line-height-s);
 }
 
 .mt-modal__content {
@@ -360,7 +359,7 @@ onUnmounted(() => {
 }
 
 .mt-modal__content-inner {
-  padding: var(--scale-size-24);
+  padding: var(--mt-panel-padding);
 }
 
 .mt-modal__content-inner--no-padding {
@@ -411,12 +410,12 @@ onUnmounted(() => {
 }
 
 .mt-modal__footer {
-  padding: var(--scale-size-24);
+  padding: var(--scale-size-8) var(--mt-panel-padding);
   border-top: 1px solid var(--color-border-secondary-default);
 }
 
 .mt-modal__header {
-  padding: var(--scale-size-24);
+  padding: var(--scale-size-8) var(--mt-panel-padding);
   border-bottom: 1px solid var(--color-border-secondary-default);
   display: flex;
   flex-direction: row;
@@ -443,8 +442,8 @@ onUnmounted(() => {
   cursor: pointer;
   color: var(--color-icon-primary-default);
   border-radius: var(--border-radius-xs);
-  width: var(--scale-size-32);
-  height: var(--scale-size-32);
+  width: var(--mt-control-height);
+  height: var(--mt-control-height);
   display: flex;
   align-items: center;
   justify-content: center;
