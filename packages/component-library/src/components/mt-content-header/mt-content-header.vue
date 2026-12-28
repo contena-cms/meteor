@@ -1,7 +1,13 @@
 <template>
   <div class="mt-content-header">
     <div class="mt-content-header__top">
-      <mt-text ref="heading" as="h2" size="xl" weight="semibold" class="mt-content-header__title">
+      <mt-text
+        :ref="headingRefName"
+        as="h2"
+        size="xl"
+        weight="semibold"
+        class="mt-content-header__title"
+      >
         {{ title }}
       </mt-text>
 
@@ -42,7 +48,8 @@ const slots = defineSlots<{
 }>();
 
 const page = inject(pageContextKey, null);
-const heading = useTemplateRef<InstanceType<typeof MtText>>("heading");
+const headingRefName = "heading";
+const heading = useTemplateRef<InstanceType<typeof MtText>>(headingRefName);
 let unregisterHeading: (() => void) | undefined;
 
 onMounted(() => {

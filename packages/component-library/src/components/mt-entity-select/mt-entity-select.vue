@@ -38,6 +38,7 @@ import { ref, onMounted, useSlots } from "vue";
 import type { PropType, Slots } from "vue";
 import MtSelect from "@/components/mt-select/mt-select.vue";
 import { logError } from "@/utils/log";
+import type { EntityName } from "@contena-cms/meteor-admin-sdk";
 import type Repository from "@contena-cms/meteor-admin-sdk/es/data/repository";
 import Criteria from "@contena-cms/meteor-admin-sdk/es/data/Criteria";
 import { useRepository } from "@contena-cms/meteor-admin-sdk/es/data/composables/useRepository";
@@ -45,7 +46,7 @@ import { useRepository } from "@contena-cms/meteor-admin-sdk/es/data/composables
 const slots: Slots = useSlots();
 
 export interface Props {
-  entity: keyof EntitySchema.Entities;
+  entity: EntityName;
   repository?: typeof Repository;
   modelValue?: any;
   labelProperty?: string | string[];

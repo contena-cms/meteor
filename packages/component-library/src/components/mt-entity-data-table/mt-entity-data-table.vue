@@ -89,6 +89,7 @@
  * The fallback uses the meteor-admin-sdk's find method to fetch the data. But the developer
  * can also provide a custom repository to use their own data fetching logic.
  */
+import type { EntityName } from "@contena-cms/meteor-admin-sdk";
 import type Repository from "@contena-cms/meteor-admin-sdk/es/data/repository";
 import Criteria from "@contena-cms/meteor-admin-sdk/es/data/Criteria";
 import { useRepository } from "@contena-cms/meteor-admin-sdk/es/data/composables/useRepository";
@@ -113,7 +114,7 @@ const slots: Slots = useSlots();
 
 const props = defineProps<{
   // Props needed for the data handling
-  entity: keyof EntitySchema.Entities;
+  entity: EntityName;
 
   // Optional props for the data handling
   repository?: typeof Repository;
@@ -246,10 +247,7 @@ const generatedFilters: Ref<Filter[]> = computedAsync(async () => {
     }
 
     // Get the repository for the filter id
-    const repository = await getRepository(
-      filter.id as keyof EntitySchema.Entities,
-      props.repository as undefined,
-    );
+    const repository = await getRepository(filter.id as EntityName, props.repository as undefined);
 
     // Fetch the available options for the filter
     const optionCriteria = new Criteria(1, 500);

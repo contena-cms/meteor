@@ -5,13 +5,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, type ComponentOptionsMixin } from "vue";
 import smoothReflow from "vue-smooth-reflow";
 
 export default defineComponent({
   name: "SmoothReflow",
 
-  mixins: [smoothReflow],
+  // The dependency declares Vue 2 types. Keep them out of the public Vue 3 declarations.
+  mixins: [smoothReflow as ComponentOptionsMixin],
 
   props: {
     tag: {

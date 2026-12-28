@@ -1,6 +1,6 @@
 <template>
   <CollapsibleContent
-    ref="content"
+    :ref="contentRefName"
     class="mt-collapsible-content"
     :class="{ 'mt-collapsible-content--animated': isAnimated }"
     :as="as"
@@ -39,7 +39,8 @@ const emits = defineEmits<{
 // restart when a hidden parent, such as a closed drawer, shows the content again.
 const isAnimated = ref(false);
 const root = injectCollapsibleRootContext();
-const content = useTemplateRef<InstanceType<typeof CollapsibleContent>>("content");
+const contentRefName = "content";
+const content = useTemplateRef<InstanceType<typeof CollapsibleContent>>(contentRefName);
 
 /** Whether the place of the content is shown: a hidden ancestor leaves it without boxes. */
 function isShown() {
