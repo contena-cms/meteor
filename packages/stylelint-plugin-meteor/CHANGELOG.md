@@ -1,5 +1,12 @@
 # @contena-cms/stylelint-plugin-meteor
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`6804224`](https://github.com/contena-cms/meteor/commit/68042242ab89b41a974e9a731a8410f1c4c8ba16)]:
+  - @contena-cms/meteor-tokens@1.5.0
+
 ## 5.0.1
 
 ### Patch Changes

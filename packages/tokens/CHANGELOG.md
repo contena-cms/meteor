@@ -1,5 +1,11 @@
 # @contena-cms/meteor-tokens
 
+## 1.5.0
+
+### Minor Changes
+
+- [#2](https://github.com/contena-cms/meteor/pull/2) [`6804224`](https://github.com/contena-cms/meteor/commit/68042242ab89b41a974e9a731a8410f1c4c8ba16) Thanks [@xgll7](https://github.com/xgll7)! - Use compact defaults for administration forms, tables, navigation, cards and dialogs. Desktop forms use 36px fields and buttons with 16px field spacing. Small controls, filters and inline editors use 32px. Single-line table rows remain 40px high. Coarse pointers get larger controls and rows. Both themes include Chinese font fallbacks and tighter line heights.
+
 ## 1.4.1
 
 ### Patch Changes
